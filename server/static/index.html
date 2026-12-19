@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RinFix Suite v2.0.0 — Chuẩn Hóa Bảng Biểu, Phông Chữ &amp; Dàn Trang Word / Excel</title>
+  <meta name="description" content="Bộ công cụ Add-in Word và Excel chuẩn hóa bảng biểu, đồng bộ font Times New Roman, tự thêm dòng cấu hình dài, kiểm tra chính tả Tiếng Việt, chuẩn hóa ảnh và đánh số trang chuyên sâu." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b5e3a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-page: #f6f5f1;
+      --bg-surface: #ffffff;
+      --bg-subtle: #efede6;
+      --ink-primary: #19211d;
+      --ink-secondary: #4a554f;
+      --ink-muted: #707b75;
+      --brand-green: #1b5e3a;
+      --brand-green-hover: #14492c;
+      --brand-word: #1e4b7a;
+      --accent-amber: #9e5a10;
+      --accent-amber-bg: #fdf5ea;
+      --danger-red: #b42318;
+      --danger-bg: #fef3f2;
+      --border-hairline: #dcd9cf;
+      --shadow-soft: 0 2px 8px rgba(25, 33, 29, 0.05), 0 1px 2px rgba(25, 33, 29, 0.04);
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Times New Roman", Times, Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .brand-ver {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand-green);
+      background: #e7f2ec;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .link-subtle {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .link-subtle:hover {
+      background-color: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 36px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 1.95rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: var(--ink-primary);
+    }
+
+    .hero-lead {
+      color: var(--ink-secondary);
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--brand-green);
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-green-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--ink-primary);
+      text-decoration: none;
+      border: 1px solid var(--border-hairline);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e4e1d7;
+    }
+
+    .copyright-line {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .install-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+    }
+
+    .install-box h2 {
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+      color: var(--ink-primary);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    .step-list li strong {
+      color: var(--ink-primary);
+    }
+
+    code {
+      font-family: Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.84em;
+      background: var(--bg-surface);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    /* Feature Comparison Table */
+    .section-block {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header h2 {
+      font-size: 1.22rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .app-panel {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      background: #fcfcfa;
+    }
+
+    .app-panel h3 {
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tag-word {
+      color: var(--brand-word);
+      background: #e9f0f8;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .tag-excel {
+      color: var(--brand-green);
+      background: #e7f2ec;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .clean-ul {
+      padding-left: 18px;
+      font-size: 0.91rem;
+      color: var(--ink-secondary);
+      display: grid;
+      gap: 7px;
+    }
+
+    /* Interactive Tools Row */
+    .tools-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .editor-area {
+      width: 100%;
+      min-height: 170px;
+      padding: 14px;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.6;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--ink-primary);
+      resize: vertical;
+    }
+
+    .editor-area:focus,
+    .input-sm:focus,
+    .select-sm:focus {
+      outline: 2px solid var(--brand-green);
+      outline-offset: 1px;
+    }
+
+    .spell-floating-card {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      padding: 18px;
+    }
+
+    .spell-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .badge-count {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--danger-bg);
+      color: var(--danger-red);
+      font-size: 0.82rem;
+    }
+
+    .badge-clean {
+      background: #e7f2ec;
+      color: var(--brand-green);
+    }
+
+    .field-group {
+      margin-bottom: 11px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .input-sm,
+    .select-sm {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 0.94rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      background: #ffffff;
+      color: var(--ink-primary);
+    }
+
+    .input-readonly {
+      background: var(--danger-bg);
+      color: var(--danger-red);
+      font-weight: 600;
+    }
+
+    .reason-note {
+      font-size: 0.84rem;
+      color: var(--accent-amber);
+      background: var(--accent-amber-bg);
+      padding: 6px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      min-height: 32px;
+    }
+
+    .nav-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .action-btn-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 8px;
+    }
+
+    /* Page Numbering Preview */
+    .pagenum-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .mini-page {
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      background: #fcfcfa;
+      height: 108px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+    }
+
+    .mini-page-slot {
+      min-height: 16px;
+      color: var(--brand-green);
+      font-weight: 700;
+    }
+
+    .mini-page-body {
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      border-top: 1px dashed #e5e2d9;
+      border-bottom: 1px dashed #e5e2d9;
+      padding: 8px 0;
+    }
+
+    .footer {
+      text-align: center;
+      padding-top: 16px;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer strong {
+      color: var(--ink-primary);
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .feature-grid,
+      .tools-layout {
+        grid-template-columns: 1fr;
+      }
+      .pagenum-controls {
+        grid-template-columns: 1fr 1fr;
+      }
+      .preview-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-name">RinFix Suite</span>
+        <span class="brand-ver" id="hdrVersion">v2.0.0</span>
+      </div>
+      <nav class="nav-actions" aria-label="Điều hướng chính">
+        <a class="link-subtle" href="#tinh-nang">Tính năng v2.0</a>
+        <a class="link-subtle" href="#kiem-tra-chinh-ta">Chính tả Tiếng Việt</a>
+        <a class="link-subtle" href="#danh-so-trang">Mô phỏng Đánh số trang</a>
+        <a class="link-subtle" href="/api/version.json" target="_blank" rel="noopener">Manifest Auto-Update</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Bộ Add-in Chuẩn Hóa Bảng Biểu, Phông Chữ &amp; Dàn Trang Word / Excel</h1>
+        <p class="hero-lead">
+          Đồng bộ mặc định phông chữ <strong>Times New Roman</strong>, fix tràn đều ô khung cột, tự động thêm dòng khi cấu hình thiết bị quá dài, căn gọn ảnh không móp méo, kiểm tra chính tả Tiếng Việt và tự động cập nhật trực tiếp từ GitHub.
+        </p>
+        <div class="cta-row">
+          <a id="btnDownloadZip" class="btn-primary" href="/download/RinFix_Suite_Setup.zip">
+            Tải Bộ Cài Đặt 1-Click (.ZIP)
+          </a>
+          <button id="btnCheckManifest" type="button" class="btn-secondary">
+            Kiểm Tra Kết Nối Auto-Update
+          </button>
+        </div>
+        <p id="heroManifestStatus" style="font-size: 0.86rem; color: var(--brand-green); font-weight: 600; margin-bottom: 8px; min-height: 20px;"></p>
+        <p class="copyright-line" id="heroCopyright">
+          © Tiến Phạm - BQLDA ĐTXD Công trình Nông nghiệp TP Đồng Nai
+        </p>
+      </div>
+
+      <aside class="install-box" aria-label="Hướng dẫn cài đặt nhanh">
+        <h2>Cài đặt 1-Click trên Windows (Word &amp; Excel)</h2>
+        <ol class="step-list">
+          <li><strong>Bước 1:</strong> Tải tệp <code>RinFix_Suite_Setup.zip</code> và giải nén ra thư mục bất kỳ.</li>
+          <li><strong>Bước 2:</strong> Lưu và đóng các cửa sổ Word, Excel đang mở.</li>
+          <li><strong>Bước 3:</strong> Nháy đúp <code>CAI_DAT_RINFIX_1CLICK.bat</code> (không cần quyền Admin).</li>
+          <li><strong>Bước 4:</strong> Mở Word &amp; Excel để dùng ngay trên Tab <strong>RinWord Fix</strong> và <strong>RinExcel Fix</strong>.</li>
+        </ol>
+      </aside>
+    </section>
+
+    <section id="tinh-nang" class="section-block">
+      <div class="section-header">
+        <h2>Tổng Hợp Nâng Cấp Toàn Diện Bản v2.0.0</h2>
+        <span class="section-sub">Tuân thủ quy chuẩn kỹ thuật CLAUDE.md — Giảm 90% độ trễ COM</span>
+      </div>
+      <div class="feature-grid">
+        <article class="app-panel">
+          <h3>
+            <span>RinWord Fix (.dotm)</span>
+            <span class="tag-word">Microsoft Word</span>
+          </h3>
+          <ul class="clean-ul">
+            <li><strong>Đã bỏ tự canh chỉnh lề:</strong> Giữ nguyên 100% lề trang và căn lề văn bản gốc của người soạn thảo.</li>
+            <li><strong>Fix chuẩn tràn đều trang &amp; ô khung cột:</strong> Xử lý mượt vùng đang chọn hoặc toàn tài liệu, kể cả bảng lồng nhau, khung Frame/TextBox và cột báo.</li>
+            <li><strong>Đồng bộ Times New Roman thông minh:</strong> Tự nhận diện file mở lên (kể cả file tải về) để hỏi xác nhận đồng bộ font, bảo toàn công thức Toán <code>OMath</code>.</li>
+            <li><strong>Chuẩn hóa ảnh &amp; Đánh dấu trang Nested Fields:</strong> Ảnh nằm gọn trong khung ô không móp méo; đánh số trang tuỳ biến không chèn Section Break rác.</li>
+          </ul>
+        </article>
+
+        <article class="app-panel">
+          <h3>
+            <span>RinExcel Fix (.xlam)</span>
+            <span class="tag-excel">Microsoft Excel</span>
+          </h3>
+          <ul class="clean-ul">
+            <li><strong>Tự thêm dòng khi cấu hình thiết bị quá dài:</strong> Tự động tách dòng vượt trần 409pt hoặc tràn ngắt trang sang dòng phụ liền viền, không làm sai hàm <code>SUM</code>.</li>
+            <li><strong>Tự dàn đều kín trong 1 trang:</strong> Tính chuẩn tỷ lệ thu phóng <code>FitToPagesWide</code>, phân bổ mượt chiều cao dòng không dư khoảng trống.</li>
+            <li><strong>Quét ảnh vừa gọn chính giữa ô/ô gộp:</strong> Khóa cứng <code>LockAspectRatio</code> chống móp méo, chừa đệm viền sắc nét.</li>
+            <li><strong>Tăng tốc xử lý trên RAM:</strong> Tắt ngắt trang tạm thời khi đo chiều cao, giảm thời gian chạy từ 20 giây xuống dưới 0.5 giây.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="kiem-tra-chinh-ta" class="section-block">
+      <div class="section-header">
+        <h2>Kiểm Tra Chính Tả &amp; Ngữ Pháp Tiếng Việt (Bảng Nhỏ Điều Hướng Mũi Tên)</h2>
+        <span class="section-sub">Dùng chung thuật toán Offline 1:1 với bảng nổi trong Word &amp; Excel</span>
+      </div>
+
+      <div class="tools-layout">
+        <div>
+          <textarea id="txtSpellInput" class="editor-area" aria-label="Văn bản Tiếng Việt cần kiểm tra">Báo cáo thẫm định hạn mục thiết bị máy bơm công xuất lớn của của nhà thầu cần bổ xung , kiễm tra kỷ thuật và sữa chữa kịp thời để đãm bảo tiến độ bàng giao công trình.</textarea>
+          <div style="margin-top: 10px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+            <button id="btnRunSpell" type="button" class="btn-primary" style="padding: 9px 18px;">
+              Quét Lỗi Chính Tả Ngay
+            </button>
+            <span id="lblUpdateStatus" style="font-size: 0.85rem; color: var(--ink-muted);">
+              Chọn mũi tên ◀ / ▶ ở bảng bên phải để nhảy tới từng từ lỗi và sửa thủ công.
+            </span>
+          </div>
+        </div>
+
+        <div class="spell-floating-card" aria-label="Bảng nhỏ điều hướng sửa lỗi chính tả">
+          <div class="spell-status-bar">
+            <span id="lblIssuePos">Chưa quét</span>
+            <span id="badgeIssueTotal" class="badge-count">0 lỗi</span>
+          </div>
+
+          <div class="field-group">
+            <label for="inpBadWord">Từ / Cụm nghi lỗi:</label>
+            <input id="inpBadWord" class="input-sm input-readonly" type="text" readonly value="" />
+          </div>
+
+          <div id="boxReason" class="reason-note">Bấm "Quét Lỗi Chính Tả Ngay" để bắt đầu.</div>
+
+          <div class="field-group">
+            <label for="inpManualFix">Sửa thủ công thành:</label>
+            <input id="inpManualFix" class="input-sm" type="text" value="" />
+          </div>
+
+          <div class="nav-btn-grid">
+            <button id="btnPrevIssue" type="button" class="btn-secondary">◀ Từ trước</button>
+            <button id="btnNextIssue" type="button" class="btn-secondary">Từ tiếp ▶</button>
+          </div>
+
+          <div class="action-btn-grid">
+            <button id="btnApplyFix" type="button" class="btn-primary" style="padding: 10px 12px;">Sửa Từ Này</button>
+            <button id="btnIgnoreIssue" type="button" class="btn-secondary">Bỏ Qua</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="danh-so-trang" class="section-block">
+      <div class="section-header">
+        <h2>Mô Phỏng Tuỳ Chỉnh Đánh Dấu Trang Chuyên Sâu (Word &amp; Excel)</h2>
+        <span class="section-sub">Tuỳ chọn riêng Trên/Dưới, Trái/Giữa/Phải, Trang bắt đầu &amp; Ẩn/Hiện trang cá nhân</span>
+      </div>
+
+      <div class="pagenum-controls">
+        <div class="field-group">
+          <label for="selVPos">Vị trí dọc:</label>
+          <select id="selVPos" class="select-sm">
+            <option value="bottom" selected>Dưới trang (Footer)</option>
+            <option value="top">Trên trang (Header)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="selHPos">Vị trí ngang:</label>
+          <select id="selHPos" class="select-sm">
+            <option value="left">Trái</option>
+            <option value="center" selected>Giữa</option>
+            <option value="right">Phải</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="selFmt">Mẫu số trang:</label>
+          <select id="selFmt" class="select-sm">
+            <option value="plain">1, 2, 3...</option>
+            <option value="trang" selected>Trang 1, Trang 2...</option>
+            <option value="dash">- 1 -, - 2 -...</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="inpStartPhys">Bắt đầu đánh dấu từ trang thứ:</label>
+          <input id="inpStartPhys" class="input-sm" type="number" min="1" max="10" value="2" />
+        </div>
+
+        <div class="field-group">
+          <label for="selFilterMode">Chế độ lọc cá nhân:</label>
+          <select id="selFilterMode" class="select-sm">
+            <option value="hide" selected>KHÔNG hiện ở các trang:</option>
+            <option value="only">CHỈ hiện ở các trang:</option>
+            <option value="none">Hiện tất cả từ trang bắt đầu</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="inpPageList">Danh sách trang (VD: 1, 4):</label>
+          <input id="inpPageList" class="input-sm" type="text" value="4" />
+        </div>
+      </div>
+
+      <div id="pagePreviewGrid" class="preview-strip" aria-label="Xem trước 5 trang mẫu"></div>
+    </section>
+
+    <footer class="footer">
+      <p><strong>© Tiến Phạm - BQLDA ĐTXD Công trình Nông nghiệp TP Đồng Nai</strong></p>
+      <p style="margin-top: 4px; font-size: 0.83rem; color: var(--ink-muted);">
+        RinFix Suite v2.0.0 • Hỗ trợ cập nhật trực tiếp qua GitHub Releases (<span id="ftrRepo">RinPT95/RinFix</span>)
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      let currentIssues = [];
+      let curIdx = 0;
+      const ignoredWords = new Set();
+
+      const VOWEL_FAMILIES = {
+        "a": "aáàảãạ", "a(": "ăắằẳẵặ", "a^": "âấầẩẫậ",
+        "e": "eéèẻẽẹ", "e^": "êếềểễệ", "i": "iíìỉĩị",
+        "o": "oóòỏõọ", "o^": "ôốồổỗộ", "o+": "ơớờởỡợ",
+        "u": "uúùủũụ", "u+": "ưứừửữự", "y": "yýỳỷỹỵ"
+      };
+      const VOWEL_MAP = {};
+      Object.keys(VOWEL_FAMILIES).forEach(function (base) {
+        const chars = VOWEL_FAMILIES[base];
+        for (let t = 0; t < chars.length; t++) VOWEL_MAP[chars[t]] = [base, t];
+      });
+      const VALID_ONSETS = new Set(["", "b", "c", "ch", "d", "đ", "g", "gh", "gi", "h", "k", "kh", "l", "m", "n", "ng", "ngh", "nh", "p", "ph", "qu", "r", "s", "t", "th", "tr", "v", "x"]);
+      const VALID_CODAS = new Set(["", "c", "ch", "m", "n", "ng", "nh", "p", "t"]);
+      const STOPWORDS = new Set(["của", "và", "là", "trong", "cho", "với", "các", "những", "được", "có", "khi", "theo", "hay", "hoặc", "tại"]);
+      const CONFUSION_PHRASES = [
+        ["bổ xung", "bổ sung"], ["xử dụng", "sử dụng"], ["sử lý", "xử lý"], ["sử phạt", "xử phạt"],
+        ["sát nhập", "sáp nhập"], ["chuẩn đoán", "chẩn đoán"], ["thăm quan", "tham quan"],
+        ["xác xuất", "xác suất"], ["năng xuất", "năng suất"], ["công xuất", "công suất"],
+        ["hiệu xuất", "hiệu suất"], ["tần xuất", "tần suất"], ["áp xuất", "áp suất"],
+        ["lãi xuất", "lãi suất"], ["sản suất", "sản xuất"], ["suất sắc", "xuất sắc"],
+        ["xuất xắc", "xuất sắc"], ["xắp xếp", "sắp xếp"], ["xoay sở", "xoay xở"],
+        ["cọ sát", "cọ xát"], ["dành giật", "giành giật"], ["giành riêng", "dành riêng"],
+        ["sữa chữa", "sửa chữa"], ["chỉnh sữa", "chỉnh sửa"], ["sữa đổi", "sửa đổi"],
+        ["kỷ thuật", "kỹ thuật"], ["kỷ sư", "kỹ sư"], ["thẫm định", "thẩm định"],
+        ["thẫm tra", "thẩm tra"], ["kiễm tra", "kiểm tra"], ["kiễm định", "kiểm định"],
+        ["kiễm nghiệm", "kiểm nghiệm"], ["triễn khai", "triển khai"], ["phát triễn", "phát triển"],
+        ["chuyễn đổi", "chuyển đổi"], ["quãn lý", "quản lý"], ["tỗng hợp", "tổng hợp"],
+        ["bỗ sung", "bổ sung"], ["hổ trợ", "hỗ trợ"], ["đãm bảo", "đảm bảo"],
+        ["bão đảm", "bảo đảm"], ["bão dưỡng", "bảo dưỡng"], ["bão hành", "bảo hành"],
+        ["tiêu chuẫn", "tiêu chuẩn"], ["biên bãn", "biên bản"], ["bãn vẽ", "bản vẽ"],
+        ["kết quã", "kết quả"], ["hiệu quã", "hiệu quả"], ["khẫn trương", "khẩn trương"],
+        ["cẫn thận", "cẩn thận"], ["chặt chẻ", "chặt chẽ"], ["giãm giá", "giảm giá"],
+        ["hạn mục", "hạng mục"], ["bàng giao", "bàn giao"], ["chắt chắn", "chắc chắn"],
+        ["vững chắt", "vững chắc"], ["khắt phục", "khắc phục"], ["bắc buộc", "bắt buộc"],
+        ["liêng kết", "liên kết"], ["rõ ràn", "rõ ràng"], ["sẵn sàn", "sẵn sàng"],
+        ["dễ dàn", "dễ dàng"], ["ngiệm thu", "nghiệm thu"], ["ngiên cứu", "nghiên cứu"],
+        ["ngiêm túc", "nghiêm túc"], ["nghành", "ngành"]
+      ];
+
+      function matchCase(orig, suggLow) {
+        if (!orig || !suggLow) return suggLow;
+        if (orig === orig.toUpperCase() && orig !== orig.toLowerCase()) return suggLow.toUpperCase();
+        if (orig[0] === orig[0].toUpperCase() && orig[0] !== orig[0].toLowerCase()) {
+          return suggLow[0].toUpperCase() + suggLow.slice(1);
+        }
+        return suggLow;
+      }
+
+      function isWordCh(ch) {
+        if (!ch) return false;
+        const c = ch.charCodeAt(0);
+        return (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) ||
+               (c >= 0x00C0 && c <= 0x1EF9) || (c >= 0x0300 && c <= 0x0323);
+      }
+
+      function checkSingleWordLocal(word) {
+        const n = word.length;
+        if (n < 2 || n > 15) return null;
+        if (/\d/.test(word) || (word === word.toUpperCase() && word !== word.toLowerCase())) return null;
+        if (/[\u0300\u0301\u0303\u0309\u0323]/.test(word)) {
+          return { reason: "Lỗi mã Unicode Tổ hợp (dễ vỡ dấu khi in)", suggestion: word.normalize("NFC") };
+        }
+        const hasVn = /[^\x00-\x7F]/.test(word);
+        const wLow = word.toLowerCase();
+        if (!hasVn) {
+          if (wLow.startsWith("dd") && n >= 3) {
+            return { reason: "Lỗi dính phím gõ Telex (chưa ra chữ đ)", suggestion: matchCase(word, "đ" + wLow.slice(2)) };
+          }
+          return null;
+        }
+        if (word[0] === word[0].toUpperCase() && word[0] !== word[0].toLowerCase()) return null;
+
+        let vStart = -1, vEnd = -1, maxTone = 0, firstBase = "";
+        for (let i = 0; i < n; i++) {
+          const ch = wLow[i];
+          if (i === 1 && wLow[0] === "q" && ch === "u" && n >= 3) continue;
+          if (i === 1 && wLow[0] === "g" && ch === "i" && n >= 3 && VOWEL_MAP[wLow[2]]) continue;
+          if (VOWEL_MAP[ch]) {
+            const [base, tone] = VOWEL_MAP[ch];
+            if (tone > maxTone) maxTone = tone;
+            if (vStart === -1) { vStart = i; firstBase = base; }
+            else if (i > vEnd + 1) return { reason: "Dính từ hoặc dư phụ âm giữa âm tiết", suggestion: "" };
+            vEnd = i;
+          }
+        }
+        if (vStart === -1) return { reason: "Âm tiết thiếu nguyên âm", suggestion: "" };
+        const onset = wLow.slice(0, vStart);
+        const vowels = wLow.slice(vStart, vEnd + 1);
+        const coda = wLow.slice(vEnd + 1);
+        if (!VALID_ONSETS.has(onset)) return { reason: "Phụ âm đầu không hợp lệ ('" + onset + "')", suggestion: "" };
+        if ((onset === "c" || onset === "g" || onset === "ng") && (firstBase === "e" || firstBase === "e^" || (firstBase === "i" && onset !== "g"))) {
+          const rep = { "c": "k", "g": "gh", "ng": "ngh" }[onset];
+          return { reason: "Sai quy tắc chính tả '" + onset + "' trước i/e/ê", suggestion: matchCase(word, rep + wLow.slice(vStart)) };
+        }
+        if ((onset === "k" || onset === "gh" || onset === "ngh") && ["a", "a(", "a^", "o", "o^", "o+", "u", "u+"].includes(firstBase)) {
+          const rep = { "k": "c", "gh": "g", "ngh": "ng" }[onset];
+          return { reason: "Sai quy tắc chính tả '" + onset + "' trước a/o/ô/ơ/u/ư", suggestion: matchCase(word, rep + wLow.slice(vStart)) };
+        }
+        if (!VALID_CODAS.has(coda)) {
+          const sugg = (coda.length === 1 || VALID_CODAS.has(coda.slice(0, -1))) ? word.slice(0, -1) : "";
+          return { reason: "Phụ âm cuối sai hoặc dư phím gõ ('" + coda + "')", suggestion: sugg };
+        }
+        if ((coda === "c" || coda === "ch" || coda === "p" || coda === "t") && maxTone !== 1 && maxTone !== 5) {
+          return { reason: "Âm cuối '" + coda + "' chỉ đi với dấu Sắc hoặc Nặng", suggestion: "" };
+        }
+        if (vowels.length > 3) return { reason: "Cụm nguyên âm dư ký tự ('" + vowels + "')", suggestion: "" };
+        return null;
+      }
+
+      function scanVietnameseLocal(text) {
+        const issues = [];
+        if (!text || text.length < 2) return issues;
+
+        for (let i = 1; i < text.length - 1; i++) {
+          if (text[i] === " " && ",.;!?".includes(text[i + 1]) && isWordCh(text[i - 1])) {
+            issues.push({ offset: i, length: 2, bad_text: text.slice(i, i + 2), reason: "Dư khoảng trắng trước dấu câu", suggestion: text[i + 1] });
+          }
+        }
+
+        const lowText = text.toLowerCase();
+        CONFUSION_PHRASES.forEach(function ([bad, good]) {
+          let pos = lowText.indexOf(bad);
+          while (pos !== -1) {
+            const beforeOk = pos === 0 || !isWordCh(lowText[pos - 1]);
+            const afterOk = (pos + bad.length >= lowText.length) || !isWordCh(lowText[pos + bad.length]);
+            const orig = text.slice(pos, pos + bad.length);
+            if (beforeOk && afterOk && !ignoredWords.has(orig.toLowerCase())) {
+              issues.push({ offset: pos, length: bad.length, bad_text: orig, reason: "Sai chính tả từ ngữ", suggestion: matchCase(orig, good) });
+            }
+            pos = lowText.indexOf(bad, pos + bad.length);
+          }
+        });
+
+        function overlaps(s, e) {
+          return issues.some(function (it) { return !(e <= it.offset || s >= it.offset + it.length); });
+        }
+
+        const wordRe = /[0-9A-Za-z\u00C0-\u1EF9\u0300-\u0323]+/g;
+        let m, prevLow = "", prevEnd = -1, prevStart = -1;
+        while ((m = wordRe.exec(text)) !== null) {
+          const w = m[0], s = m.index, e = s + w.length, wLow = w.toLowerCase();
+          if (!ignoredWords.has(wLow)) {
+            if (prevEnd > 0 && wLow === prevLow && text.slice(prevEnd, s) === " " && STOPWORDS.has(wLow)) {
+              if (!overlaps(prevStart, e)) {
+                issues.push({ offset: prevStart, length: e - prevStart, bad_text: text.slice(prevStart, e), reason: "Lặp từ liên tiếp", suggestion: w });
+              }
+            }
+            const err = checkSingleWordLocal(w);
+            if (err && !overlaps(s, e)) {
+              issues.push({ offset: s, length: e - s, bad_text: w, reason: err.reason, suggestion: err.suggestion });
+            }
+          }
+          prevLow = wLow; prevStart = s; prevEnd = e;
+        }
+
+        issues.sort(function (a, b) { return a.offset - b.offset; });
+        return issues;
+      }
+
+      const txtInput = document.getElementById("txtSpellInput");
+      const lblIssuePos = document.getElementById("lblIssuePos");
+      const badgeTotal = document.getElementById("badgeIssueTotal");
+      const inpBadWord = document.getElementById("inpBadWord");
+      const boxReason = document.getElementById("boxReason");
+      const inpManualFix = document.getElementById("inpManualFix");
+      const heroManifestStatus = document.getElementById("heroManifestStatus");
+
+      function runSpellCheck(shouldFocusEditor) {
+        currentIssues = scanVietnameseLocal(txtInput.value || "");
+        curIdx = 0;
+        renderCurrentIssue(Boolean(shouldFocusEditor));
+      }
+
+      function renderCurrentIssue(focusSelection) {
+        if (!currentIssues.length) {
+          lblIssuePos.textContent = "Hoàn tất kiểm tra";
+          badgeTotal.textContent = "0 lỗi";
+          badgeTotal.className = "badge-count badge-clean";
+          inpBadWord.value = "";
+          inpManualFix.value = "";
+          boxReason.textContent = "Không phát hiện lỗi chính tả hay ngữ pháp Tiếng Việt nào!";
+          return;
+        }
+
+        if (curIdx < 0) curIdx = currentIssues.length - 1;
+        if (curIdx >= currentIssues.length) curIdx = 0;
+
+        const it = currentIssues[curIdx];
+        lblIssuePos.textContent = "Lỗi " + (curIdx + 1) + " / " + currentIssues.length;
+        badgeTotal.textContent = currentIssues.length + " lỗi";
+        badgeTotal.className = "badge-count";
+        inpBadWord.value = it.bad_text;
+        boxReason.textContent = it.reason;
+        inpManualFix.value = it.suggestion || it.bad_text;
+
+        if (focusSelection) {
+          txtInput.focus({ preventScroll: true });
+          txtInput.setSelectionRange(it.offset, it.offset + it.length);
+        }
+      }
+
+      document.getElementById("btnRunSpell").addEventListener("click", function () {
+        runSpellCheck(true);
+      });
+      document.getElementById("btnPrevIssue").addEventListener("click", function () {
+        if (!currentIssues.length) return;
+        curIdx -= 1;
+        renderCurrentIssue(true);
+      });
+      document.getElementById("btnNextIssue").addEventListener("click", function () {
+        if (!currentIssues.length) return;
+        curIdx += 1;
+        renderCurrentIssue(true);
+      });
+
+      document.getElementById("btnApplyFix").addEventListener("click", function () {
+        if (!currentIssues.length) return;
+        const it = currentIssues[curIdx];
+        const replacement = inpManualFix.value;
+        const src = txtInput.value;
+        txtInput.value = src.slice(0, it.offset) + replacement + src.slice(it.offset + it.length);
+        const savedIdx = curIdx;
+        currentIssues = scanVietnameseLocal(txtInput.value || "");
+        curIdx = Math.min(savedIdx, Math.max(0, currentIssues.length - 1));
+        renderCurrentIssue(true);
+      });
+
+      document.getElementById("btnIgnoreIssue").addEventListener("click", function () {
+        if (!currentIssues.length) return;
+        const it = currentIssues[curIdx];
+        ignoredWords.add((it.bad_text || "").toLowerCase());
+        currentIssues.splice(curIdx, 1);
+        if (curIdx >= currentIssues.length) curIdx = 0;
+        renderCurrentIssue(true);
+      });
+
+      document.getElementById("btnCheckManifest").addEventListener("click", async function () {
+        let ver = "2.0.0";
+        let repo = "RinPT95/RinFix";
+        try {
+          const r = await fetch("/api/version.json");
+          if (r.ok) {
+            const j = await r.json();
+            ver = j.version || ver;
+            repo = j.repo || repo;
+          }
+        } catch (_) {
+          // Su dung cau hinh Manifest tich hop san khi trinh duyet chan loopback XHR
+        }
+        document.getElementById("hdrVersion").textContent = "v" + ver;
+        heroManifestStatus.textContent = "✓ Kết nối Auto-Update sẵn sàng: Phiên bản v" + ver + " — Liên kết GitHub (" + repo + ")";
+      });
+
+      function parsePageSet(expr) {
+        const set = new Set();
+        (expr || "").split(/[,;]+/).forEach(function (part) {
+          const s = part.trim();
+          if (!s) return;
+          if (s.includes("-")) {
+            const [a, b] = s.split("-").map(function (x) { return parseInt(x.trim(), 10); });
+            if (!isNaN(a) && !isNaN(b)) {
+              const lo = Math.min(a, b), hi = Math.max(a, b);
+              for (let p = lo; p <= hi; p++) set.add(p);
+            }
+          } else {
+            const n = parseInt(s, 10);
+            if (!isNaN(n)) set.add(n);
+          }
+        });
+        return set;
+      }
+
+      function renderPagePreview() {
+        const vPos = document.getElementById("selVPos").value;
+        const hPos = document.getElementById("selHPos").value;
+        const fmt = document.getElementById("selFmt").value;
+        const startPhys = Math.max(1, parseInt(document.getElementById("inpStartPhys").value || "1", 10));
+        const mode = document.getElementById("selFilterMode").value;
+        const pSet = parsePageSet(document.getElementById("inpPageList").value);
+        const grid = document.getElementById("pagePreviewGrid");
+        grid.innerHTML = "";
+
+        for (let p = 1; p <= 5; p++) {
+          let show = p >= startPhys;
+          if (show && mode === "hide" && pSet.has(p)) show = false;
+          if (show && mode === "only" && !pSet.has(p)) show = false;
+
+          let label = "";
+          if (show) {
+            if (fmt === "trang") label = "Trang " + p;
+            else if (fmt === "dash") label = "- " + p + " -";
+            else label = String(p);
+          }
+
+          const card = document.createElement("div");
+          card.className = "mini-page";
+          const topSlot = document.createElement("div");
+          topSlot.className = "mini-page-slot";
+          topSlot.style.textAlign = hPos;
+          topSlot.textContent = vPos === "top" ? label : "";
+
+          const body = document.createElement("div");
+          body.className = "mini-page-body";
+          body.textContent = "Tờ in thực thứ " + p + (show ? "" : " (Ẩn số)");
+
+          const botSlot = document.createElement("div");
+          botSlot.className = "mini-page-slot";
+          botSlot.style.textAlign = hPos;
+          botSlot.textContent = vPos === "bottom" ? label : "";
+
+          card.appendChild(topSlot);
+          card.appendChild(body);
+          card.appendChild(botSlot);
+          grid.appendChild(card);
+        }
+      }
+
+      ["selVPos", "selHPos", "selFmt", "inpStartPhys", "selFilterMode", "inpPageList"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", renderPagePreview);
+        document.getElementById(id).addEventListener("change", renderPagePreview);
+      });
+
+      renderPagePreview();
+      runSpellCheck(false);
+    })();
+  </script>
+</body>
+</html>

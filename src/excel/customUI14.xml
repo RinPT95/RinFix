@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="Ribbon_OnLoad">
+  <ribbon>
+    <tabs>
+      <tab id="tabRinExcelFix" label="RinExcel Fix">
+        <group id="grpMainFix" label="Chuẩn Hóa 1-Click">
+          <button id="btnAllInOne"
+                  label="Fix Toàn Bộ"
+                  size="large"
+                  imageMso="AutoFormat"
+                  screentip="Fix Toàn Bộ &amp; Tự Thêm Dòng Cấu Hình Dài (Ctrl+Shift+F)"
+                  supertip="Tự động thêm dòng nối tiếp cho cấu hình thiết bị quá dài, khớp chiều cao ô gộp, ép vừa 1 trang ngang, chuẩn hóa ảnh trong ô không méo và dàn đều kín mọi trang in."
+                  onAction="Ribbon_AllInOne"/>
+          <button id="btnFitSinglePage"
+                  label="Dàn Đều 1 Trang"
+                  size="large"
+                  imageMso="PageSetupFitToPage"
+                  screentip="Tự Dàn Đều Nội Dung Kín Gọn Trong 1 Trang"
+                  supertip="Tự thêm dòng nếu ô cấu hình vượt giới hạn dòng, sau đó gom gọn và phân bổ chiều cao dòng dàn đều kín trong đúng 1 trang in không dư khoảng trống."
+                  onAction="Ribbon_FitSinglePage"/>
+          <button id="btnExcelFitImages"
+                  label="Chuẩn Hóa Ảnh"
+                  size="large"
+                  imageMso="PictureReset"
+                  screentip="Quét &amp; Căn Gọn Ảnh Trong Ô Cột (Không Móp Méo)"
+                  supertip="Quét toàn bộ hình ảnh trong ô/ô gộp, khôi phục tỷ lệ gốc chống móp méo và đặt nằm gọn đẹp chính giữa khung ô."
+                  onAction="Ribbon_FitImages"/>
+        </group>
+
+        <group id="grpExcelFontSpell" label="Phông Chữ &amp; Chính Tả VN">
+          <button id="btnExcelSyncTNR"
+                  label="Đồng Bộ Font TNR"
+                  size="large"
+                  imageMso="FontDialog"
+                  screentip="Đồng Bộ Phông Chữ Times New Roman"
+                  supertip="Chuyển toàn bộ bảng tính sang Times New Roman mà giữ nguyên 100% công thức, cỡ chữ, in đậm/nghiêng và màu sắc."
+                  onAction="Ribbon_SyncFontTNR"/>
+          <button id="btnExcelSpellVN"
+                  label="Chính Tả Tiếng Việt"
+                  size="large"
+                  imageMso="SpellingAndGrammar"
+                  screentip="Kiểm Tra Lỗi Chính Tả &amp; Ngữ Pháp Tiếng Việt"
+                  supertip="Hiển thị bảng nhỏ nổi và tích mũi tên điều hướng tới từng ô/từ lỗi để sửa thủ công."
+                  onAction="Ribbon_SpellCheckVN"/>
+          <button id="btnExcelToggleFontPrompt"
+                  label="Bật/Tắt Hỏi Font"
+                  size="normal"
+                  imageMso="AcceptInvitation"
+                  screentip="Bật/Tắt Hộp Thoại Hỏi Đồng Bộ Font Khi Mở File"
+                  supertip="Bật hoặc tắt bảng xác nhận đồng bộ font Times New Roman mỗi khi mở file Excel (kể cả file tải từ mạng về)."
+                  onAction="Ribbon_ToggleAutoFont"/>
+        </group>
+
+        <group id="grpExcelPageNum" label="Đánh Số Trang">
+          <button id="btnExcelPageNum"
+                  label="Đánh Dấu Trang"
+                  size="large"
+                  imageMso="PageNumberInsert"
+                  screentip="Đánh Dấu Số Trang Tuỳ Chỉnh Chuyên Sâu"
+                  supertip="Tuỳ chọn riêng Trên/Dưới trang, Trái/Giữa/Phải, chọn bắt đầu đánh số từ trang nào trở đi và tuỳ chọn cá nhân cho hiện hoặc ẩn số trang ở bất kỳ trang nào."
+                  onAction="Ribbon_PageNumbering"/>
+        </group>
+
+        <group id="grpAlign" label="Căn Ô &amp; Trang In">
+          <button id="btnCenterCell"
+                  label="Căn Giữa Ô"
+                  size="normal"
+                  imageMso="AlignCenter"
+                  screentip="Căn Chữ Chính Giữa Ô"
+                  supertip="Đưa chữ nằm ngay chính giữa ô (ngang + dọc), tự xuống dòng và khớp chiều cao."
+                  onAction="Ribbon_CenterCell"/>
+          <button id="btnJustifyCell"
+                  label="Dàn Chữ Đều"
+                  size="normal"
+                  imageMso="AlignJustify"
+                  screentip="Dàn Chữ Đều Trong 1 Ô (Justify)"
+                  supertip="Dàn chữ đều 2 biên trái-phải trong ô và tự khớp chiều cao kể cả ô gộp."
+                  onAction="Ribbon_JustifyCell"/>
+          <button id="btnSmartAutoFit"
+                  label="Khớp Chiều Cao"
+                  size="normal"
+                  imageMso="WrapText"
+                  screentip="Tự Khớp Chiều Cao (Kể Cả Ô Gộp)"
+                  supertip="Đo và chỉnh chiều cao dòng chuẩn xác cho cả ô gộp (MergeCells)."
+                  onAction="Ribbon_SmartAutoFit"/>
+          <button id="btnFitOnePageWide"
+                  label="Fix Nhảy Cột"
+                  size="normal"
+                  imageMso="PageSetupPageDialog"
+                  screentip="Gom Cột Vừa 1 Trang Ngang"
+                  supertip="Gom toàn bộ cột vừa khít 1 trang ngang và căn giữa khi in."
+                  onAction="Ribbon_FitOnePageWide"/>
+          <button id="btnSplitOverflow"
+                  label="Thêm Dòng Dài"
+                  size="normal"
+                  imageMso="PageBreakPreviewView"
+                  screentip="Tự Thêm Dòng Cấu Hình Dài &amp; Tách Tràn Trang"
+                  supertip="Tự thêm dòng phụ nối tiếp khi cấu hình thiết bị quá dài hoặc tràn qua trang sau."
+                  onAction="Ribbon_SplitOverflowRows"/>
+          <button id="btnBalancePages"
+                  label="Dàn Đều Trang"
+                  size="normal"
+                  imageMso="AlignMiddle"
+                  screentip="Dàn Đều Khoảng Trống Từng Trang"
+                  supertip="Phân bổ đều phần khoảng trống còn dư ở mỗi trang in."
+                  onAction="Ribbon_BalancePages"/>
+        </group>
+
+        <group id="grpTools" label="Hệ Thống &amp; Bản Quyền">
+          <button id="btnExcelUpdate"
+                  label="Cập Nhật Tool"
+                  size="large"
+                  imageMso="Refresh"
+                  screentip="Kiểm Tra &amp; Cập Nhật Trực Tiếp Từ GitHub"
+                  supertip="Tự động liên kết kiểm tra phiên bản mới trên GitHub và nâng cấp trực tiếp."
+                  onAction="Ribbon_CheckUpdate"/>
+          <button id="btnPrintPreview"
+                  label="Xem Trước In"
+                  size="normal"
+                  imageMso="PrintPreviewAndPrint"
+                  screentip="Xem Trước Khi In"
+                  supertip="Mở chế độ xem trước trang in."
+                  onAction="Ribbon_PrintPreview"/>
+          <button id="btnResetLayout"
+                  label="Khôi Phục"
+                  size="normal"
+                  imageMso="Undo"
+                  screentip="Khôi Phục Ngắt Trang Mặc Định"
+                  supertip="Xóa ngắt trang thủ công và nhãn số trang về mặc định."
+                  onAction="Ribbon_ResetLayout"/>
+          <button id="btnShowHelp"
+                  label="Bản Quyền"
+                  size="normal"
+                  imageMso="Help"
+                  screentip="Hướng Dẫn &amp; Thông Tin Bản Quyền"
+                  supertip="© Tiến Phạm - BQLDA ĐTXD Công trình Nông nghiệp TP Đồng Nai"
+                  onAction="Ribbon_ShowHelp"/>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

@@ -1,0 +1,37 @@
+name: Release RinFix Suite
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Mandatory Self-Test & Build Clean CRLF Package
+        run: |
+          python3 tests/selftest_rinfix.py --selftest
+          python3 -c "import sys; sys.path.insert(0, 'server'); import app; app.build_package_bytes()"
+          test -f dist/RinFix_Suite_Setup.zip
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "RinFix Suite ${{ github.ref_name }}"
+          generate_release_notes: true
+          files: |
+            dist/RinFix_Suite_Setup.zip
+            VERSION
+            CHANGELOG.md

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="Ribbon_OnLoad">
+  <ribbon>
+    <tabs>
+      <tab id="tabRinWordFix" label="RinWord Fix">
+        <group id="grpWordMain" label="Chuẩn Hóa 1-Click">
+          <button id="btnWordFixAll"
+                  label="Fix Tràn Đều Trang"
+                  size="large"
+                  imageMso="TableProperties"
+                  screentip="Fix Chuẩn Tràn Đều Trang, Ô, Khung &amp; Cột (Giữ Nguyên Căn Lề)"
+                  supertip="Chuẩn hóa trọn gói cho vùng đang chọn hoặc toàn bộ tài liệu: Chảy đều dòng qua trang, ép vừa khít khổ in/ô khung cột, căn gọn ảnh không méo, lặp tiêu đề và kẻ viền (KHÔNG tự ý đổi căn lề gốc)."
+                  onAction="Ribbon_FixAll"/>
+          <button id="btnWordFitImages"
+                  label="Chuẩn Hóa Ảnh"
+                  size="large"
+                  imageMso="PictureReset"
+                  screentip="Quét &amp; Căn Gọn Ảnh Trong Ô Cột (Không Móp Méo)"
+                  supertip="Quét toàn bộ hình ảnh trong ô khung cột, khôi phục tỷ lệ gốc chống móp méo và co vừa gọn đẹp vào chính giữa lòng ô."
+                  onAction="Ribbon_FitImages"/>
+        </group>
+
+        <group id="grpWordFontSpell" label="Phông Chữ &amp; Chính Tả VN">
+          <button id="btnWordSyncTNR"
+                  label="Đồng Bộ Font TNR"
+                  size="large"
+                  imageMso="FontDialog"
+                  screentip="Đồng Bộ Phông Chữ Times New Roman"
+                  supertip="Chuyển toàn bộ văn bản, bảng biểu, tiêu đề sang Times New Roman mà giữ nguyên 100% cỡ chữ, in đậm/nghiêng, màu sắc và công thức Toán OMath."
+                  onAction="Ribbon_SyncFontTNR"/>
+          <button id="btnWordSpellVN"
+                  label="Chính Tả Tiếng Việt"
+                  size="large"
+                  imageMso="SpellingAndGrammar"
+                  screentip="Kiểm Tra Lỗi Chính Tả &amp; Ngữ Pháp Tiếng Việt"
+                  supertip="Mở bảng nhỏ nổi kèm nút mũi tên điều hướng nhảy tới từng từ nghi lỗi chính tả/ngữ pháp Tiếng Việt để sửa thủ công."
+                  onAction="Ribbon_SpellCheckVN"/>
+          <button id="btnWordToggleFontPrompt"
+                  label="Bật/Tắt Hỏi Font"
+                  size="normal"
+                  imageMso="AcceptInvitation"
+                  screentip="Bật/Tắt Hộp Thoại Hỏi Đồng Bộ Font Khi Mở File"
+                  supertip="Bật hoặc tắt bảng xác nhận đồng bộ font Times New Roman mỗi khi mở tài liệu (kể cả file tải từ mạng về)."
+                  onAction="Ribbon_ToggleAutoFont"/>
+        </group>
+
+        <group id="grpWordPageNum" label="Đánh Số Trang">
+          <button id="btnWordPageNum"
+                  label="Đánh Dấu Trang"
+                  size="large"
+                  imageMso="PageNumberInsert"
+                  screentip="Đánh Dấu Số Trang Tuỳ Chỉnh Chuyên Sâu"
+                  supertip="Tuỳ chọn riêng Trên/Dưới trang, Trái/Giữa/Phải, chọn bắt đầu đánh số từ trang nào trở đi và tuỳ chọn cá nhân cho hiện hoặc ẩn số trang ở bất kỳ trang nào."
+                  onAction="Ribbon_PageNumbering"/>
+        </group>
+
+        <group id="grpWordTableTools" label="Bảng, Ô Khung &amp; Viền">
+          <button id="btnWordFlowPages"
+                  label="Fix Trống Trang"
+                  size="normal"
+                  imageMso="TableRowsDistribute"
+                  screentip="Mở Khóa Ngắt Dòng Mượt Qua Trang"
+                  supertip="Xóa khoảng trống thừa cuối trang và cho dữ liệu chảy đều qua trang."
+                  onAction="Ribbon_FlowPages"/>
+          <button id="btnWordFitWidth"
+                  label="Fix Thiếu Cột"
+                  size="normal"
+                  imageMso="TableAutoFitWindow"
+                  screentip="Ép Vừa Khít 100% Khổ Giấy / Khung Cột"
+                  supertip="Chống tràn cột ra ngoài mép giấy, xử lý cả bảng lồng nhau."
+                  onAction="Ribbon_FitWidth"/>
+          <button id="btnWordRepeatHeader"
+                  label="Lặp Tiêu Đề"
+                  size="normal"
+                  imageMso="TableRepeatHeaderRows"
+                  screentip="Lặp Dòng Tiêu Đề Đầu Mỗi Trang"
+                  supertip="Tự động lặp lại dòng tiêu đề đang chọn ở đầu mỗi trang mới."
+                  onAction="Ribbon_RepeatHeader"/>
+          <button id="btnWordBorders"
+                  label="Kẻ Đủ Viền"
+                  size="normal"
+                  imageMso="TableBordersAll"
+                  screentip="Kẻ Đủ 6 Đường Viền (0.5pt)"
+                  supertip="Kẻ đầy đủ khung viền bảng 0.5pt."
+                  onAction="Ribbon_FullBorders"/>
+          <button id="btnWordClean"
+                  label="Dọn Trống &amp; Gạch"
+                  size="normal"
+                  imageMso="ClearFormatting"
+                  screentip="Dọn Dòng Trống Thừa &amp; Gạch Đầu Dòng Kép"
+                  supertip="Xóa dòng trống thừa đầu/cuối ô và lỗi gạch kép (-  -)."
+                  onAction="Ribbon_CleanSpacing"/>
+          <button id="btnWordDistCols"
+                  label="Chia Đều Cột"
+                  size="normal"
+                  imageMso="TableColumnsDistribute"
+                  screentip="Chia Đều Độ Rộng Các Cột"
+                  supertip="Chia độ rộng các cột bằng nhau."
+                  onAction="Ribbon_DistributeCols"/>
+          <button id="btnWordCenter"
+                  label="Căn Giữa Ô"
+                  size="normal"
+                  imageMso="AlignCenter"
+                  screentip="Căn Giữa Ô Đang Chọn (Thủ Công)"
+                  supertip="Chỉ áp dụng khi người dùng chủ động bôi đen chọn ô và bấm."
+                  onAction="Ribbon_CenterCells"/>
+          <button id="btnWordJustify"
+                  label="Dàn Chữ Đều"
+                  size="normal"
+                  imageMso="AlignJustify"
+                  screentip="Dàn Chữ Đều 2 Biên Ô Đang Chọn (Thủ Công)"
+                  supertip="Chỉ áp dụng khi người dùng chủ động bôi đen chọn ô và bấm."
+                  onAction="Ribbon_JustifyCells"/>
+        </group>
+
+        <group id="grpWordSystem" label="Hệ Thống &amp; Bản Quyền">
+          <button id="btnWordUpdate"
+                  label="Cập Nhật Tool"
+                  size="large"
+                  imageMso="Refresh"
+                  screentip="Kiểm Tra &amp; Cập Nhật Trực Tiếp Từ GitHub"
+                  supertip="Tự động liên kết kiểm tra phiên bản mới trên GitHub và nâng cấp trực tiếp."
+                  onAction="Ribbon_CheckUpdate"/>
+          <button id="btnWordPreview"
+                  label="Xem Trước In"
+                  size="normal"
+                  imageMso="PrintPreviewAndPrint"
+                  screentip="Xem Trước Khi In"
+                  supertip="Mở nhanh chế độ Xem Trước Khi In."
+                  onAction="Ribbon_PrintPreview"/>
+          <button id="btnWordHelp"
+                  label="Bản Quyền"
+                  size="normal"
+                  imageMso="Help"
+                  screentip="Hướng Dẫn &amp; Thông Tin Bản Quyền"
+                  supertip="© Tiến Phạm - BQLDA ĐTXD Công trình Nông nghiệp TP Đồng Nai"
+                  onAction="Ribbon_ShowHelp"/>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
