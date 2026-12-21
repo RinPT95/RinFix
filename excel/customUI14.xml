@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="Ribbon_OnLoad">
+  <ribbon>
+    <tabs>
+      <tab id="tabRinExcelFix" label="RinExcel Fix">
+        <group id="grpMainFix" label="Sửa Nhanh 1-Click">
+          <button id="btnAllInOne"
+                  label="Fix Toàn Bộ"
+                  size="large"
+                  imageMso="AutoFormat"
+                  screentip="Fix Toàn Bộ Trang Tính (Ctrl+Shift+F)"
+                  supertip="Thực hiện trọn gói: Căn chữ + Khớp chiều cao ô gộp + Fix nhảy cột vừa 1 trang ngang + Tách dòng dài tràn trang + Dàn đều khoảng trống mọi trang."
+                  onAction="Ribbon_AllInOne"/>
+        </group>
+
+        <group id="grpAlign" label="Căn Chỉnh &amp; Dàn Chữ">
+          <button id="btnCenterCell"
+                  label="Căn Giữa Ô"
+                  size="large"
+                  imageMso="AlignCenter"
+                  screentip="Căn Chữ Chính Giữa Ô"
+                  supertip="Đưa chữ nằm ngay chính giữa ô (ngang + dọc), tự xuống dòng và khớp chiều cao chống mất chữ."
+                  onAction="Ribbon_CenterCell"/>
+          <button id="btnJustifyCell"
+                  label="Dàn Chữ Đều"
+                  size="large"
+                  imageMso="AlignJustify"
+                  screentip="Dàn Chữ Đều Trong 1 Ô (Justify)"
+                  supertip="Dàn chữ đều 2 biên trái-phải trong ô, căn giữa theo chiều dọc và tự khớp chiều cao kể cả ô gộp."
+                  onAction="Ribbon_JustifyCell"/>
+          <button id="btnSmartAutoFit"
+                  label="Khớp Chiều Cao"
+                  size="large"
+                  imageMso="WrapText"
+                  screentip="Tự Khớp Chiều Cao (Kể Cả Ô Gộp)"
+                  supertip="Tự động đo và chỉnh chiều cao dòng chuẩn xác cho cả ô gộp (MergeCells), cộng khoảng đệm chống cắt dấu Tiếng Việt."
+                  onAction="Ribbon_SmartAutoFit"/>
+        </group>
+
+        <group id="grpPageBreak" label="Trang In, Trống Trang &amp; Số Trang">
+          <button id="btnFitOnePageWide"
+                  label="Fix Nhảy Cột"
+                  size="large"
+                  imageMso="PageSetupPageDialog"
+                  screentip="Fix Lỗi Nhảy Cột Sang Trang Khác"
+                  supertip="Gom gọn toàn bộ các cột vừa khít 1 trang ngang, loại bỏ vùng trắng thừa và căn giữa bảng khi in."
+                  onAction="Ribbon_FitOnePageWide"/>
+          <button id="btnSplitOverflow"
+                  label="Tách Dòng Tràn Trang"
+                  size="large"
+                  imageMso="PageBreakPreviewView"
+                  screentip="Fix Khoảng Trống Cuối Trang &amp; Tách Dòng Dài"
+                  supertip="Khi dòng gần cuối trang quá nhiều chữ bị đẩy sang trang sau gây trống trang, tự động tách phần vừa đủ hiển thị ở trang trước, phần thiếu nhảy nối tiếp sang trang kế cho toàn bộ bảng."
+                  onAction="Ribbon_SplitOverflowRows"/>
+          <button id="btnBalancePages"
+                  label="Dàn Đều Trang"
+                  size="large"
+                  imageMso="AlignMiddle"
+                  screentip="Dàn Đều Khoảng Trống Từng Trang"
+                  supertip="Phân bổ đều phần khoảng trống nhỏ còn dư ở cuối mỗi trang để toàn bộ trang in đầy đặn, cân đối."
+                  onAction="Ribbon_BalancePages"/>
+          <button id="btnExcelPageNumbers"
+                  label="Đánh Số Trang"
+                  size="large"
+                  imageMso="PageNumberInsert"
+                  screentip="Bảng Đánh Số Trang In Chuẩn NĐ30"
+                  supertip="Mở hộp thoại đánh số trang in chuẩn Unicode &amp; High-DPI: chọn Đầu/Cuối trang, Căn Trái/Giữa/Phải, kiểu 1, 2, 3... / Trang 1/N, ẩn trang 1 và áp dụng cho 1 hoặc toàn bộ Sheets."
+                  onAction="Ribbon_PageNumbers"/>
+        </group>
+
+        <group id="grpTools" label="Hệ Thống &amp; Thông Tin">
+          <button id="btnPrintPreview"
+                  label="Xem Trước In"
+                  size="large"
+                  imageMso="PrintPreviewAndPrint"
+                  screentip="Xem Trước Khi In"
+                  supertip="Mở chế độ xem trước trang in để kiểm tra trực quan bố cục các trang."
+                  onAction="Ribbon_PrintPreview"/>
+          <button id="btnResetLayout"
+                  label="Khôi Phục"
+                  size="normal"
+                  imageMso="Undo"
+                  screentip="Khôi Phục Ngắt Trang Mặc Định"
+                  supertip="Xóa toàn bộ ngắt trang thủ công và đưa trang tính về chế độ xem bình thường."
+                  onAction="Ribbon_ResetLayout"/>
+          <button id="btnExcelUpdate"
+                  label="Cập Nhật"
+                  size="normal"
+                  imageMso="Refresh"
+                  screentip="Kiểm Tra Phiên Bản Mới"
+                  supertip="Kiểm tra phiên bản mới nhất của RinExcel Fix từ rinapp.ap.net."
+                  onAction="Ribbon_CheckUpdate"/>
+          <button id="btnExcelAbout"
+                  label="Bản Quyền"
+                  size="normal"
+                  imageMso="Info"
+                  screentip="Thông Tin Bản Quyền &amp; Tác Giả"
+                  supertip="Xem thông tin phiên bản, bản quyền tác giả và liên kết trang chủ."
+                  onAction="Ribbon_About"/>
+          <button id="btnShowHelp"
+                  label="Hướng Dẫn"
+                  size="normal"
+                  imageMso="Help"
+                  screentip="Hướng Dẫn Sử Dụng RinExcel Fix"
+                  supertip="Xem tóm tắt nhanh chức năng các nút trong RinExcel Fix."
+                  onAction="Ribbon_ShowHelp"/>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
