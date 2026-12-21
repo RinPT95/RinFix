@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="Ribbon_OnLoad">
+
+  <ribbon>
+
+    <tabs>
+
+      <tab id="tabRinWordFix" label="RinWord Fix">
+
+        <group id="grpWordMain" label="Sửa Nhanh 1-Click">
+
+          <button id="btnWordFixAll"
+
+                  label="Fix Toàn Bộ Bảng"
+
+                  size="large"
+
+                  imageMso="TableProperties"
+
+                  screentip="Fix Toàn Bộ Bảng Trong Tài Liệu (1-Click)"
+
+                  supertip="Xử lý trọn gói: Tắt bảng trôi, chảy đều dòng dài qua trang (hết trống cuối trang), vừa khít 100% khổ giấy (hết thiếu cột/hàng), lặp dòng tiêu đề, căn chữ thông minh, dọn gạch kép và kẻ đủ viền."
+
+                  onAction="Ribbon_FixAll"/>
+
+        </group>
+
+
+
+        <group id="grpWordFlow" label="Fix Trống Trang &amp; Số Trang">
+
+          <button id="btnWordFlowPages"
+
+                  label="Fix Trống Trang"
+
+                  size="large"
+
+                  imageMso="TableRowsDistribute"
+
+                  screentip="Fix Khoảng Trống Cuối Trang &amp; Chảy Đều Hàng"
+
+                  supertip="Mở khóa ngắt dòng mượt qua trang (AllowBreakAcrossPages + gỡ KeepWithNext/KeepTogether + tắt bảng trôi) để dữ liệu chảy đều kín cuối trang trước rồi nối tiếp sang trang sau, không thiếu hàng."
+
+                  onAction="Ribbon_FlowPages"/>
+
+          <button id="btnWordFitWidth"
+
+                  label="Fix Thiếu Cột"
+
+                  size="large"
+
+                  imageMso="TableAutoFitWindow"
+
+                  screentip="Fix Thiếu Cột &amp; Vừa Khít 100% Khổ Giấy"
+
+                  supertip="Ép bảng vừa khít 100% bề rộng trang giấy, xóa thụt lề âm, giữ tỷ lệ cột hợp lý để không bao giờ bị cắt mất cột ra ngoài lề."
+
+                  onAction="Ribbon_FitWidth"/>
+
+          <button id="btnWordRepeatHeader"
+
+                  label="Lặp Tiêu Đề"
+
+                  size="large"
+
+                  imageMso="TableRepeatHeaderRows"
+
+                  screentip="Lặp Dòng Tiêu Đề Đầu Mỗi Trang"
+
+                  supertip="Tự động lặp lại dòng tiêu đề (đang chọn) ở đầu mỗi trang in mới khi bảng kéo dài qua nhiều trang."
+
+                  onAction="Ribbon_RepeatHeader"/>
+
+          <button id="btnWordPageNumbers"
+
+                  label="Đánh Số Trang"
+
+                  size="large"
+
+                  imageMso="PageNumberInsert"
+
+                  screentip="Bảng Đánh Số Trang Chuẩn NĐ30"
+
+                  supertip="Mở hộp thoại đánh số trang chuẩn Unicode &amp; High-DPI: chọn Đầu/Cuối trang, Căn Trái/Giữa/Phải, kiểu 1, 2, 3... / Trang 1/N, ẩn trang 1 chuẩn Nghị định 30/2020/NĐ-CP."
+
+                  onAction="Ribbon_PageNumbers"/>
+
+        </group>
+
+
+
+        <group id="grpWordAlign" label="Căn Chữ &amp; Dọn Ô Bảng">
+
+          <button id="btnWordCenter"
+
+                  label="Căn Giữa Ô"
+
+                  size="large"
+
+                  imageMso="AlignCenter"
+
+                  screentip="Căn Chữ Chính Giữa Ô"
+
+                  supertip="Căn chữ nằm ngay chính giữa ô (cả ngang và dọc) cho vùng ô đang chọn."
+
+                  onAction="Ribbon_CenterCells"/>
+
+          <button id="btnWordJustify"
+
+                  label="Dàn Chữ Đều"
+
+                  size="large"
+
+                  imageMso="AlignJustify"
+
+                  screentip="Dàn Chữ Đều 2 Biên Trong Ô (Justify)"
+
+                  supertip="Dàn chữ đều 2 biên trái-phải và chuẩn hóa khoảng cách dòng cho vùng ô đang chọn (giữ nguyên in đậm/nghiêng)."
+
+                  onAction="Ribbon_JustifyCells"/>
+
+          <button id="btnWordClean"
+
+                  label="Dọn Trống &amp; Gạch Kép"
+
+                  size="large"
+
+                  imageMso="ClearFormatting"
+
+                  screentip="Dọn Dòng Trống Cuối Ô &amp; Lỗi Gạch Đầu Dòng Kép"
+
+                  supertip="Xóa dòng trống thừa đầu/cuối ô, sửa lỗi gạch đầu dòng kép (-   -) và gom dấu cách thừa mà giữ nguyên 100% chữ in đậm/nghiêng."
+
+                  onAction="Ribbon_CleanSpacing"/>
+
+          <button id="btnWordBorders"
+
+                  label="Kẻ Đủ Viền"
+
+                  size="large"
+
+                  imageMso="TableBordersAll"
+
+                  screentip="Kẻ Đủ Viền Bảng (0.5pt)"
+
+                  supertip="Kẻ đầy đủ 6 đường viền (ngoài + lưới trong) giúp dòng bị tách qua trang không bao giờ bị mất nét kẻ."
+
+                  onAction="Ribbon_FullBorders"/>
+
+        </group>
+
+
+
+        <group id="grpWordSystem" label="Hệ Thống &amp; Thông Tin">
+
+          <button id="btnWordDistCols"
+
+                  label="Chia Đều Cột"
+
+                  size="normal"
+
+                  imageMso="TableColumnsDistribute"
+
+                  screentip="Chia Đều Độ Rộng Các Cột"
+
+                  supertip="Chia độ rộng các cột bằng nhau và vừa khít trang giấy."
+
+                  onAction="Ribbon_DistributeCols"/>
+
+          <button id="btnWordPreview"
+
+                  label="Xem Trước In"
+
+                  size="normal"
+
+                  imageMso="PrintPreviewAndPrint"
+
+                  screentip="Xem Trước Khi In"
+
+                  supertip="Mở nhanh giao diện Xem Trước Khi In để kiểm tra bố cục các trang."
+
+                  onAction="Ribbon_PrintPreview"/>
+
+          <button id="btnWordUpdate"
+
+                  label="Cập Nhật"
+
+                  size="normal"
+
+                  imageMso="Refresh"
+
+                  screentip="Kiểm Tra Phiên Bản Mới"
+
+                  supertip="Kiểm tra phiên bản mới nhất của RinWord Fix từ rinpt95.github.io/app/."
+
+                  onAction="Ribbon_CheckUpdate"/>
+
+          <button id="btnWordAbout"
+
+                  label="Bản Quyền"
+
+                  size="normal"
+
+                  imageMso="Info"
+
+                  screentip="Thông Tin Bản Quyền &amp; Tác Giả"
+
+                  supertip="Xem thông tin phiên bản, bản quyền tác giả và liên kết trang chủ."
+
+                  onAction="Ribbon_About"/>
+
+          <button id="btnWordHelp"
+
+                  label="Hướng Dẫn"
+
+                  size="normal"
+
+                  imageMso="Help"
+
+                  screentip="Hướng Dẫn Sử Dụng RinWord Fix"
+
+                  supertip="Xem tóm tắt nhanh chức năng các nút trong RinWord Fix."
+
+                  onAction="Ribbon_ShowHelp"/>
+
+        </group>
+
+      </tab>
+
+    </tabs>
+
+  </ribbon>
+
+</customUI>
+

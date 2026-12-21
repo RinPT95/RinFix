@@ -1,0 +1,132 @@
+name: Audit & Release RinFix Office Suite (Word + Excel)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit-and-package:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Static Audit (Zero Error 438, Pure ASCII VBA/VBS, Ribbon Callbacks, Zero Secrets)
+        shell: pwsh
+        run: |
+          $script = @'
+          import os, re, xml.etree.ElementTree as ET
+
+          # 1. Pure ASCII VBA & Forms
+          for p in [
+              "word/modRinWordFix.bas", "word/frmWordPageNumbers_code.txt",
+              "excel/modRinExcelFix.bas", "excel/frmExcelPageNumbers_code.txt",
+          ]:
+              txt = open(p, encoding="ascii").read()
+              code_only = "\n".join(ln for ln in txt.splitlines() if not ln.strip().startswith("'"))
+              assert "MSForms.Control" not in code_only, f"MSForms.Control in {p}"
+              assert "Application.hWnd" not in code_only, f"Application.hWnd in {p}"
+
+          # 2. Ribbon XML callback binding
+          for xml_p, bas_p, expected in [
+              ("word/customUI14.xml", "word/modRinWordFix.bas", 15),
+              ("excel/customUI14.xml", "excel/modRinExcelFix.bas", 14),
+          ]:
+              root = ET.fromstring(open(xml_p, encoding="utf-8").read().encode("utf-8"))
+              bas = open(bas_p, encoding="ascii").read()
+              cbs = set()
+              if "onLoad" in root.attrib: cbs.add(root.attrib["onLoad"])
+              for e in root.iter():
+                  if "onAction" in e.attrib: cbs.add(e.attrib["onAction"])
+              assert len(cbs) == expected, f"{xml_p}: {len(cbs)} != {expected}"
+              for cb in cbs:
+                  assert f"Public Sub {cb}(" in bas, f"Missing callback {cb} in {bas_p}"
+
+          # 3. Zero Error 438 VBS property audit + 20 controls each
+          for ps_p in ["tools/install_word.ps1", "tools/install_excel.ps1"]:
+              ps = open(ps_p, encoding="utf-8-sig").read()
+              assert "$env:TEMP" not in ps and "%TEMP%" not in ps
+              vbs = re.search(r"@'\r?\n(.*?)\r?\n'@", ps, re.S).group(1)
+              assert all(ord(c) < 128 for c in vbs)
+              vbs_code = "\n".join(ln for ln in vbs.splitlines() if not ln.strip().startswith("'"))
+              assert not re.search(r"\.(?:Default|Cancel|GroupName|Style|Font|Caption|Value|Text)\b", vbs_code, re.I)
+              ctrls = re.findall(r'AddCtrl dsn, "[^"]+", "([^"]+)"', vbs)
+              assert len(ctrls) == 20, f"{ps_p}: expected 20 controls, got {len(ctrls)}"
+
+          # 4. Zero Secrets across repo
+          sec_re = re.compile(r"(?:AIzaSy[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,})")
+          for r, _, fs in os.walk("."):
+              if ".git" in r.split(os.sep): continue
+              for fn in fs:
+                  fp = os.path.join(r, fn)
+                  txt = open(fp, encoding="utf-8", errors="ignore").read()
+                  assert not sec_re.search(txt), f"Secret leaked in {fp}"
+          print("[CI AUDIT PASS] Word(15 cbs, 20 ctrls) + Excel(14 cbs, 20 ctrls) | 0 Error-438 | 0 secrets")
+          '@
+          python -c $script
+
+      - name: Package Clean End-User Suite ZIP & SHA256SUMS
+        shell: pwsh
+        run: |
+          $ver = (Get-Content -LiteralPath "VERSION" -Raw).Trim()
+          $pkgName = "RinFix_Office_Suite_v$ver"
+          $outDir = "dist"
+          $stage = Join-Path $outDir $pkgName
+          New-Item -Path $stage -ItemType Directory -Force | Out-Null
+
+          $relFiles = @(
+            "CAI_DAT_TRON_BO_WORD_EXCEL.bat",
+            "GO_BO_SACH_BAN_CU.bat",
+            "HuongDan_CaiDat_SuDung.txt",
+            "VERSION",
+            "word/modRinWordFix.bas",
+            "word/frmWordPageNumbers_code.txt",
+            "word/customUI14.xml",
+            "excel/modRinExcelFix.bas",
+            "excel/frmExcelPageNumbers_code.txt",
+            "excel/customUI14.xml",
+            "tools/clean_old_versions.ps1",
+            "tools/install_word.ps1",
+            "tools/install_excel.ps1",
+            "tools/suite_manager.ps1"
+          )
+          foreach ($rf in $relFiles) {
+            $dst = Join-Path $stage $rf
+            $parent = Split-Path -Parent $dst
+            if (!(Test-Path -LiteralPath $parent)) { New-Item -Path $parent -ItemType Directory -Force | Out-Null }
+            Copy-Item -LiteralPath $rf -Destination $dst -Force
+          }
+
+          $zipPath = Join-Path $outDir "$pkgName.zip"
+          Compress-Archive -Path $stage -DestinationPath $zipPath -Force
+          $hash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLower()
+          "$hash  $pkgName.zip" | Set-Content -LiteralPath (Join-Path $outDir "SHA256SUMS.txt") -Encoding ascii
+          Write-Host "Built $zipPath (SHA256: $hash)"
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RinFix-Suite-Package
+          path: |
+            dist/RinFix_Office_Suite_v*.zip
+            dist/SHA256SUMS.txt
+
+      - name: Publish GitHub Release (on tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "RinFix Suite ${{ github.ref_name }}"
+          generate_release_notes: true
+          files: |
+            dist/RinFix_Office_Suite_v*.zip
+            dist/SHA256SUMS.txt

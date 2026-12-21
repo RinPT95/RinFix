@@ -1,0 +1,145 @@
+Option Explicit
+
+' ==============================================================================
+' Hop thoai Danh So Trang chuan Unicode & High-DPI (RinExcel Fix v2.0.2)
+' - 100% thuoc tinh (Caption, Font, GroupName, Style, Default, Cancel, Toa do)
+'   duoc thiet lap trong VBA UserForm_Initialize -> 0% loi COM Error 438!
+' - Dung Dim ctrl As Object -> 0% loi Type Mismatch (Error 13) tren moi ban Office!
+' ==============================================================================
+
+Private Sub UserForm_Initialize()
+    Dim ctrl As Object
+
+    On Error Resume Next
+    Me.Width = 384
+    Me.Height = 322
+    Me.BackColor = &HF8F9FA
+    Me.Caption = "RinExcel Fix v" & APP_VERSION & Unesc(" - \u0110\u00E1nh S\u1ED1 Trang Chu\u1EA9n V\u0103n B\u1EA3n")
+
+    For Each ctrl In Me.Controls
+        ctrl.Font.Name = "Segoe UI"
+        ctrl.Font.Size = 9.5
+        ctrl.ForeColor = &H202020
+    Next ctrl
+
+    ' Co dinh toa do & kich thuoc chuan High-DPI (khong bao gio cat chu/chong lan)
+    SetBounds Me.lblTitle, 16, 12, 344, 22
+    SetBounds Me.lblPos, 16, 44, 104, 20
+    SetBounds Me.optPosTop, 126, 42, 114, 22
+    SetBounds Me.optPosBottom, 246, 42, 118, 22
+
+    SetBounds Me.lblAlign, 16, 74, 104, 20
+    SetBounds Me.optAlignLeft, 126, 72, 68, 22
+    SetBounds Me.optAlignCenter, 198, 72, 82, 22
+    SetBounds Me.optAlignRight, 284, 72, 80, 22
+
+    SetBounds Me.lblFormat, 16, 106, 104, 20
+    SetBounds Me.cboFormat, 126, 103, 236, 24
+
+    SetBounds Me.lblFontSize, 16, 138, 104, 20
+    SetBounds Me.cboFontSize, 126, 135, 112, 24
+    SetBounds Me.lblStartNum, 246, 138, 68, 20
+    SetBounds Me.txtStartNum, 316, 135, 46, 24
+
+    SetBounds Me.chkHideFirst, 16, 170, 346, 22
+    SetBounds Me.chkAllSheets, 16, 196, 346, 22
+    SetBounds Me.lblNote, 16, 222, 346, 18
+
+    SetBounds Me.cmdApply, 16, 248, 128, 30
+    SetBounds Me.cmdClear, 152, 248, 116, 30
+    SetBounds Me.cmdCancel, 276, 248, 86, 30
+
+    Me.lblTitle.Caption = Unesc("Thi\u1EBFt l\u1EADp \u0111\u00E1nh s\u1ED1 trang (Chu\u1EA9n Ngh\u1ECB \u0111\u1ECBnh 30/2020/N\u0110-CP)")
+    Me.lblTitle.Font.Bold = True
+    Me.lblTitle.Font.Size = 10.5
+    Me.lblTitle.ForeColor = &H994C00
+
+    Me.lblPos.Caption = Unesc("V\u1ECB tr\u00ED hi\u1EC3n th\u1ECB:")
+    Me.optPosTop.Caption = Unesc("\u0110\u1EA7u trang (Header)")
+    Me.optPosTop.GroupName = "grpPos"
+    Me.optPosBottom.Caption = Unesc("Cu\u1ED1i trang (Footer)")
+    Me.optPosBottom.GroupName = "grpPos"
+    Me.optPosTop.Value = False
+    Me.optPosBottom.Value = True
+
+    Me.lblAlign.Caption = Unesc("C\u0103n l\u1EC1 ngang:")
+    Me.optAlignLeft.Caption = Unesc("Tr\u00E1i")
+    Me.optAlignLeft.GroupName = "grpAlign"
+    Me.optAlignCenter.Caption = Unesc("Ch\u00EDnh gi\u1EEFa")
+    Me.optAlignCenter.GroupName = "grpAlign"
+    Me.optAlignRight.Caption = Unesc("B\u00EAn ph\u1EA3i")
+    Me.optAlignRight.GroupName = "grpAlign"
+    Me.optAlignCenter.Value = True
+
+    Me.lblFormat.Caption = Unesc("Ki\u1EC3u \u0111\u1ECBnh d\u1EA1ng:")
+    Me.cboFormat.Style = 2
+    Me.cboFormat.Clear
+    Me.cboFormat.AddItem Unesc("1, 2, 3... (Chu\u1EA9n Ngh\u1ECB \u0111\u1ECBnh 30)")
+    Me.cboFormat.AddItem Unesc("Trang 1, Trang 2...")
+    Me.cboFormat.AddItem Unesc("Trang 1 / N (K\u00E8m t\u1ED5ng s\u1ED1 trang)")
+    Me.cboFormat.AddItem Unesc("- 1 - (G\u1EA1ch ngang hai b\u00EAn)")
+    If Me.cboFormat.ListCount > 0 Then Me.cboFormat.ListIndex = 0
+
+    Me.lblFontSize.Caption = Unesc("C\u1EE1 ch\u1EEF (Times):")
+    Me.cboFontSize.Style = 2
+    Me.cboFontSize.Clear
+    Me.cboFontSize.AddItem Unesc("12 pt")
+    Me.cboFontSize.AddItem Unesc("13 pt (Chu\u1EA9n N\u011030)")
+    Me.cboFontSize.AddItem Unesc("14 pt")
+    If Me.cboFontSize.ListCount > 1 Then Me.cboFontSize.ListIndex = 1
+
+    Me.lblStartNum.Caption = Unesc("B\u1EAFt \u0111\u1EA7u t\u1EEB:")
+    Me.txtStartNum.Text = "1"
+
+    Me.chkHideFirst.Caption = Unesc("\u1EA8n s\u1ED1 trang \u1EDF Trang 1 (Chu\u1EA9n Ngh\u1ECB \u0111\u1ECBnh 30/2020/N\u0110-CP)")
+    Me.chkHideFirst.Value = False
+
+    Me.chkAllSheets.Caption = Unesc("\u00C1p d\u1EE5ng \u0111\u1ED3ng b\u1ED9 cho t\u1EA5t c\u1EA3 c\u00E1c trang t\u00EDnh (Sheets) trong t\u1EC7p Excel")
+    Me.chkAllSheets.Value = False
+
+    Me.lblNote.Caption = Unesc("M\u1EB9o: Sau khi \u00E1p d\u1EE5ng, b\u1EA5m 'Xem Tr\u01B0\u1EDBc In' \u0111\u1EC3 ki\u1EC3m tra v\u1ECB tr\u00ED s\u1ED1 trang.")
+    Me.lblNote.Font.Size = 8.5
+    Me.lblNote.ForeColor = &H666666
+
+    Me.cmdApply.Caption = Unesc("\u00C1p D\u1EE5ng \u0110\u00E1nh S\u1ED1")
+    Me.cmdApply.Font.Bold = True
+    Me.cmdApply.Default = True
+    Me.cmdClear.Caption = Unesc("X\u00F3a S\u1ED1 Trang")
+    Me.cmdCancel.Caption = Unesc("\u0110\u00F3ng")
+    Me.cmdCancel.Cancel = True
+    Me.Tag = "CANCEL"
+    On Error GoTo 0
+End Sub
+
+Private Sub SetBounds(ByVal obj As Object, ByVal l As Single, ByVal t As Single, _
+                      ByVal w As Single, ByVal h As Single)
+    On Error Resume Next
+    obj.Left = l
+    obj.Top = t
+    obj.Width = w
+    obj.Height = h
+    On Error GoTo 0
+End Sub
+
+Private Sub cmdApply_Click()
+    Me.Tag = "APPLY"
+    Me.Hide
+End Sub
+
+Private Sub cmdClear_Click()
+    Me.Tag = "CLEAR"
+    Me.Hide
+End Sub
+
+Private Sub cmdCancel_Click()
+    Me.Tag = "CANCEL"
+    Me.Hide
+End Sub
+
+Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
+    If CloseMode = 0 Then
+        Cancel = True
+        Me.Tag = "CANCEL"
+        Me.Hide
+    End If
+End Sub

@@ -1,0 +1,14 @@
+# Compiled / local Office artifacts
+*.dotm
+*.xlam
+~$*
+*.tmp
+*.log
+*.zip
+SHA256SUMS.txt
+dist/
+dist_local/
+Backup_OldAddIns/
+__pycache__/
+.DS_Store
+Thumbs.db

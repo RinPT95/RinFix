@@ -1,0 +1,29 @@
+﻿========================================================================
+  RINFIX OFFICE SUITE v2.0.2 - BO CAI DAT TRON BO WORD & EXCEL
+  Copyright (c) Tien Pham - https://rinpt95.github.io/app/
+========================================================================
+
+1. TINH NANG TRON BO (v2.0.2):
+   - Microsoft Word (Tab [RinWord Fix] - 14 nut):
+     + Fix Toan Bo Bang 1-Click (het trong trang, het thieu cot/hang, ho tro o gop doc,
+       lap tieu de, can chu thong minh, don gach kep, ke du vien, bao ve bang chu ky).
+     + Bang Danh So Trang chuan ND30 (Unicode + High-DPI, an trang 1, Xoa so trang).
+     + Cap Nhat truc tuyen & Ban Quyen (0 loi Type Mismatch).
+   - Microsoft Excel (Tab [RinExcel Fix] - 13 nut):
+     + Fix Toan Bo 1-Click (Ctrl+Shift+F): Can giua/dan deu, khop chieu cao o gop,
+       ep vua 1 trang ngang, tach dong dai tran trang & dan deu khoang trong.
+     + Bang Danh So Trang In chuan ND30 (Header/Footer, Times New Roman, an trang 1).
+     + Cap Nhat truc tuyen & Ban Quyen (0 loi Type Mismatch).
+
+2. CACH CAI DAT & GO SACH BAN CU (CHI 1 CU BAM):
+   Buoc 1: Giai nen toan bo tep ZIP ra mot thu muc (chay tot trong ca thu muc Tieng Viet/OneDrive).
+   Buoc 2: Luu va dong Word + Excel dang mo.
+   Buoc 3: Nhay dup chuot trai vao: CAI_DAT_TRON_BO_WORD_EXCEL.bat
+           (Khong can Run as administrator!)
+           -> Nhan Enter (chon [1]) de tu dong GO BO SACH cac ban cu va CAI TRON BO Word + Excel.
+           -> Neu phat hien Add-in cu khac ten (vd ban ND30 cu loi UserForm1), chon Y de di chuyen
+              an toan vao thu muc Backup_OldAddIns\ (khong mat file goc).
+   Buoc 4: Mo lai Word & Excel -> Kiem tra Tab [RinWord Fix] va Tab [RinExcel Fix].
+
+3. GO BO SACH HOAN TOAN:
+   Nhay dup vao: GO_BO_SACH_BAN_CU.bat (tu xoa .dotm, .xlam, don Registry OPEN* & Safe Mode).
