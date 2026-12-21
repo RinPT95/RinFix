@@ -1,0 +1,110 @@
+{
+  "suite": "RinFix Office Suite",
+  "version": "3.1.1",
+  "locked_at_utc": "2026-12-21T06:39:25Z",
+  "policy": "AUTO-LOCK: Any unauthorized modification to a LOCKED file fails CI & blocks GitHub push.",
+  "files": {
+    "word/modRinWordFix.bas": {
+      "status": "LOCKED",
+      "sha256": "33a0d0e362ef055aa6033448575b6479a3517f527b0f283f135370987697c56d",
+      "bytes": 66972,
+      "description": "Word Core Engine (Table Fix, Page Numbers, Update, About)"
+    },
+    "word/modWordTextTools.bas": {
+      "status": "LOCKED",
+      "sha256": "21612f8c48ae006b87d15c0650e70f42f78f23492d62f0c955e779555a2c94e1",
+      "bytes": 29672,
+      "description": "Word VN Text Tools (Uni Case, Font Conv, Read VND, Date ND30)"
+    },
+    "word/modWordSystemTools.bas": {
+      "status": "LOCKED",
+      "sha256": "40506026eb3e9dbc07b4e354c8dbcb1d7f174346bc8a492bb5330810c263ec13",
+      "bytes": 15226,
+      "description": "Word System Tools (Native Office Setup + DOCM->DOCX)"
+    },
+    "word/frmWordPageNumbers_code.txt": {
+      "status": "LOCKED",
+      "sha256": "ce5aab17fb43362747c13c14192140f91682253d73871ddee16f7aeedae15dbc",
+      "bytes": 5537,
+      "description": "Word Page Numbers UserForm (High-DPI Unicode)"
+    },
+    "word/customUI14.xml": {
+      "status": "LOCKED",
+      "sha256": "2cb118122e15a63db8503d9e8f0cbc0d5e343349407b69221a74ff46f2ffecd0",
+      "bytes": 6074,
+      "description": "Word Ribbon CustomUI14 (30 callbacks)"
+    },
+    "excel/modRinExcelFix.bas": {
+      "status": "LOCKED",
+      "sha256": "b7373ddd5e699f0422a6a9e3b70641e5c03b6fd79c152f4a597046e45a2adbd2",
+      "bytes": 80698,
+      "description": "Excel Core Engine (Align, Merge, Split Overflow, Page Numbers)"
+    },
+    "excel/modExcelTextTools.bas": {
+      "status": "LOCKED",
+      "sha256": "33a1a035f1a00038d89211c5e3642215bf3cda4a0911d7c019d5a68f2722aefc",
+      "bytes": 33293,
+      "description": "Excel VN Text Tools (Split/Merge Name, Font, Case, Sort VN)"
+    },
+    "excel/modExcelNumberDataTools.bas": {
+      "status": "LOCKED",
+      "sha256": "0733905348098c7705a0cf0605bfc83e7e63e81bdd2b7f5b6018f56566923830",
+      "bytes": 22958,
+      "description": "Excel Number/Data Tools & UDFs (DocSoVND, CongTheoMau...)"
+    },
+    "excel/modExcelWorkbookPrintTools.bas": {
+      "status": "LOCKED",
+      "sha256": "cb501bd88120261bc24f176fce14c946bc647d8683f44c6d404141f2109d711b",
+      "bytes": 34152,
+      "description": "Excel Print/Workbook Tools (Normalize, AutoSave, Setup, XLSM)"
+    },
+    "excel/frmExcelPageNumbers_code.txt": {
+      "status": "LOCKED",
+      "sha256": "2593b53dfcebe05f905c31665ba7eef6b2d22f5f64af06a057c11f44a29a1a0a",
+      "bytes": 5550,
+      "description": "Excel Page Numbers UserForm (High-DPI Unicode)"
+    },
+    "excel/customUI14.xml": {
+      "status": "LOCKED",
+      "sha256": "e47d9479a76ae2dab41c8d6f66c163fe3b4034d6fc461e9c016c683c5469d205",
+      "bytes": 13628,
+      "description": "Excel Ribbon CustomUI14 (77 callbacks + TabHome)"
+    },
+    "tools/clean_old_versions.ps1": {
+      "status": "LOCKED",
+      "sha256": "93b81112ac7b237041c2fc93c21ee4abb69db42345bd159cdc6f87cba8a1fc8c",
+      "bytes": 10415,
+      "description": "Clean Uninstaller & Registry OPEN* Renumberer"
+    },
+    "tools/install_word.ps1": {
+      "status": "LOCKED",
+      "sha256": "df9eb30d00c87957df9b4726613b3c9f768bece2d27435cc19742d32667e1ff5",
+      "bytes": 16721,
+      "description": "Word COM Builder (Zero Error 438, 20 controls)"
+    },
+    "tools/install_excel.ps1": {
+      "status": "LOCKED",
+      "sha256": "105d2161ac5f833678355ec1fb63e0f166dbf8ce0cf5c407c642b42ebc31ea2a",
+      "bytes": 17475,
+      "description": "Excel COM Builder (Zero Error 438, 20 controls)"
+    },
+    "tools/suite_manager.ps1": {
+      "status": "LOCKED",
+      "sha256": "5ed4368007ee8f870c1740e17e1a50cb26a78b1801995e532d3f300f0b780de7",
+      "bytes": 6337,
+      "description": "Suite 1-Click Menu Manager ([1]-[4])"
+    },
+    "CAI_DAT_TRON_BO_WORD_EXCEL.bat": {
+      "status": "LOCKED",
+      "sha256": "d185a840696616d0072c3388108d76db3e3627219358279237052fa6388de6a8",
+      "bytes": 214,
+      "description": "End-User 1-Click Installer Launcher (ASCII CRLF)"
+    },
+    "GO_BO_SACH_BAN_CU.bat": {
+      "status": "LOCKED",
+      "sha256": "be028bda5690538645433901e04b64969027ae4b2ae1269e7b59c79b249652b5",
+      "bytes": 207,
+      "description": "End-User 1-Click Clean Uninstaller Launcher (ASCII CRLF)"
+    }
+  }
+}

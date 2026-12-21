@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="Ribbon_OnLoad">
+  <ribbon>
+    <tabs>
+      <tab idMso="TabHome">
+        <group id="grpRinFixOnHome" label="RinFix Nhanh" getVisible="Ribbon_HomeGroupGetVisible">
+          <button id="btnHomeFixAll" label="Fix Toàn Bộ" size="large" imageMso="AutoFormat" onAction="Ribbon_AllInOne"/>
+          <button id="btnHomeNormPage" label="Chuẩn Hóa Trang In" size="large" imageMso="PageSetupPageDialog" onAction="Ribbon_NormalizePage"/>
+          <button id="btnHomeReadMoney" label="Đọc Số VND" size="normal" imageMso="AccountingFormat" onAction="Ribbon_ExReadMoney"/>
+          <button id="btnHomePageNum" label="Đánh Số Trang" size="normal" imageMso="PageNumberInsert" onAction="Ribbon_PageNumbers"/>
+          <button id="btnHomeSplitRow" label="Tách Dòng Tràn Trang" size="normal" imageMso="PageBreakPreviewView" onAction="Ribbon_SplitOverflowRows"/>
+        </group>
+      </tab>
+
+      <tab id="tabRinExcelFix" label="RinExcel Fix">
+        <group id="grpExPrintNorm" label="Bảng Biểu – Trang In">
+          <button id="btnAllInOne" label="Fix Toàn Bộ" size="large" imageMso="AutoFormat"
+                  screentip="Fix Toàn Bộ Trang Tính (Ctrl+Shift+F)" onAction="Ribbon_AllInOne"/>
+          <button id="btnNormPage" label="Chuẩn Hóa Trang In" size="large" imageMso="PageSetupPageDialog" onAction="Ribbon_NormalizePage"/>
+          <dropDown id="ddPageOrient" label="Hướng giấy" getSelectedItemIndex="Ribbon_OrientGetSelected" onAction="Ribbon_OrientOnAction">
+            <item id="optOrientAuto" label="Tự động"/>
+            <item id="optOrientPort" label="Dọc (Portrait)"/>
+            <item id="optOrientLand" label="Ngang (Landscape)"/>
+          </dropDown>
+          <dropDown id="ddPageMargin" label="Lề giấy" getSelectedItemIndex="Ribbon_MarginGetSelected" onAction="Ribbon_MarginOnAction">
+            <item id="optMarginNarrow" label="Hẹp (1 cm)"/>
+            <item id="optMarginNormal" label="Chuẩn (2 cm)"/>
+            <item id="optMarginND30" label="NĐ30 (3-2-2-2)"/>
+          </dropDown>
+          <button id="btnUndoNorm" label="Hoàn tác" size="normal" imageMso="Undo" onAction="Ribbon_UndoNormalize"/>
+          <checkBox id="chkShowOnHome" label="Hiện ở tab Home" getPressed="Ribbon_ShowOnHomeGetPressed" onAction="Ribbon_ShowOnHomeAction"/>
+          <button id="btnSplitOverflow" label="Tách Dòng Tràn Trang" size="normal" imageMso="PageBreakPreviewView" onAction="Ribbon_SplitOverflowRows"/>
+          <button id="btnBalancePages" label="Dàn Đều Trang" size="normal" imageMso="AlignMiddle" onAction="Ribbon_BalancePages"/>
+          <button id="btnExcelPageNumbers" label="Đánh Số Trang" size="normal" imageMso="PageNumberInsert" onAction="Ribbon_PageNumbers"/>
+        </group>
+
+        <group id="grpExAlign" label="Căn Chỉnh Ô">
+          <button id="btnCenterCell" label="Căn Giữa Ô" size="normal" imageMso="AlignCenter" onAction="Ribbon_CenterCell"/>
+          <button id="btnJustifyCell" label="Dàn Chữ Đều" size="normal" imageMso="AlignJustify" onAction="Ribbon_JustifyCell"/>
+          <button id="btnSmartAutoFit" label="Khớp Chiều Cao" size="normal" imageMso="WrapText" onAction="Ribbon_SmartAutoFit"/>
+        </group>
+
+        <group id="grpExTextTools" label="Tiện Ích Văn Bản">
+          <menu id="mnuExSplitMerge" label="Tách - Ghép Họ Tên" size="large" imageMso="TextToColumns">
+            <button id="btnExSplit2" label="Tách thành 2 cột (Họ đệm | Tên)" onAction="Ribbon_SplitName2"/>
+            <button id="btnExSplit3" label="Tách thành 3 cột (Họ | Đệm | Tên)" onAction="Ribbon_SplitName3"/>
+            <menuSeparator id="sepExName1"/>
+            <button id="btnExMergeName" label="Ghép các cột đang chọn thành Họ và Tên" onAction="Ribbon_MergeName"/>
+          </menu>
+          <button id="btnExDelBlank" label="Xóa Hàng Trắng" size="large" imageMso="DeleteSheetRows" onAction="Ribbon_DelBlankRows"/>
+          <menu id="mnuExZebra" label="Tô Màu Xen Kẽ" size="large" imageMso="TableStyleGallery">
+            <button id="btnExZebraBlue" label="Tô dòng xen kẽ Xanh dịu" onAction="Ribbon_ZebraBlue"/>
+            <button id="btnExZebraGray" label="Tô dòng xen kẽ Xám nhẹ" onAction="Ribbon_ZebraGray"/>
+            <menuSeparator id="sepExZebra1"/>
+            <button id="btnExZebraClear" label="Xóa màu nền vùng chọn" onAction="Ribbon_ZebraClear"/>
+          </menu>
+          <menu id="mnuExFontConv" label="Chuyển Font Chữ" size="large" imageMso="FontDialogPowerPoint">
+            <button id="btnExTcvn3Uni" label="TCVN3 (.VnTime) → Unicode" onAction="Ribbon_ExTcvn3Uni"/>
+            <button id="btnExVniUni" label="VNI-Windows → Unicode" onAction="Ribbon_ExVniUni"/>
+            <menuSeparator id="sepExFont1"/>
+            <button id="btnExUniTcvn3" label="Unicode → TCVN3 (.VnTime)" onAction="Ribbon_ExUniTcvn3"/>
+            <button id="btnExUniVni" label="Unicode → VNI-Windows" onAction="Ribbon_ExUniVni"/>
+          </menu>
+          <menu id="mnuExCase" label="Chuyển Đổi Hoa-Thường" size="large" imageMso="ChangeCase">
+            <button id="btnExCaseUp" label="CHỮ IN HOA TOÀN BỘ" onAction="Ribbon_ExCaseUpper"/>
+            <button id="btnExCaseLo" label="chữ in thường toàn bộ" onAction="Ribbon_ExCaseLower"/>
+            <button id="btnExCaseSent" label="Viết hoa chữ cái đầu câu" onAction="Ribbon_ExCaseSentence"/>
+            <button id="btnExCaseTitle" label="Viết Hoa Chữ Cái Đầu Mỗi Từ" onAction="Ribbon_ExCaseTitle"/>
+          </menu>
+          <menu id="mnuExSortVN" label="Sắp Xếp Tiếng Việt" size="large" imageMso="SortAscendingExcel">
+            <button id="btnExSortAsc" label="Sắp xếp Tiếng Việt A → Z" onAction="Ribbon_SortVnAsc"/>
+            <button id="btnExSortDesc" label="Sắp xếp Tiếng Việt Z → A" onAction="Ribbon_SortVnDesc"/>
+            <menuSeparator id="sepExSort1"/>
+            <button id="btnExSortLast" label="Sắp xếp theo Tên người (từ cuối của Họ tên)" onAction="Ribbon_SortVnLastName"/>
+          </menu>
+        </group>
+
+        <group id="grpExNumTools" label="Tiện Ích Về Số – Ô Tính">
+          <button id="btnExSuper" label="Chỉ Số Trên" size="normal" imageMso="Superscript" onAction="Ribbon_Superscript"/>
+          <button id="btnExSub" label="Chỉ Số Dưới" size="normal" imageMso="Subscript" onAction="Ribbon_Subscript"/>
+          <button id="btnExReadMoney" label="Đọc Số VND" size="normal" imageMso="AccountingFormat" onAction="Ribbon_ExReadMoney"/>
+          <button id="btnExHideVal" label="Ẩn Giá Trị" size="normal" imageMso="ViewFreezePanesGallery" onAction="Ribbon_HideValues"/>
+          <button id="btnExHideZero" label="Ẩn Số 0" size="normal" imageMso="ShowZeroValues" onAction="Ribbon_HideZeros"/>
+          <menu id="mnuExDup" label="Ô Trùng Nhau" size="normal" imageMso="RemoveDuplicates">
+            <button id="btnExHiDup" label="Tô màu các ô trùng nhau" onAction="Ribbon_HighlightDup"/>
+            <button id="btnExRmDup" label="Xóa các dòng trùng lặp" onAction="Ribbon_RemoveDup"/>
+          </menu>
+          <button id="btnExFilter" label="Lọc Dữ Liệu" size="normal" imageMso="Filter" onAction="Ribbon_ToggleFilter"/>
+          <menu id="mnuExSumFmt" label="Cộng Theo Đ.Dạng" size="normal" imageMso="AutoSum">
+            <button id="btnExSumBold" label="Cộng các ô In Đậm (Bold)" onAction="Ribbon_SumBold"/>
+            <button id="btnExSumItalic" label="Cộng các ô In Nghiêng (Italic)" onAction="Ribbon_SumItalic"/>
+          </menu>
+          <menu id="mnuExFltColor" label="Lọc Theo Màu Sắc" size="normal" imageMso="FilterByColor">
+            <button id="btnExFltColorGo" label="Lọc theo màu ô đang chọn" onAction="Ribbon_FilterColor"/>
+            <button id="btnExFltClear" label="Xóa toàn bộ bộ lọc đang bật" onAction="Ribbon_ClearFilter"/>
+          </menu>
+          <menu id="mnuExCrosshair" label="Đánh Dấu Dòng Cột" size="normal" imageMso="TableSelectRow">
+            <button id="btnExCrossOn" label="Tô nổi bật dòng &amp; cột tại ô hiện tại" onAction="Ribbon_Crosshair"/>
+            <button id="btnExCrossOff" label="Xóa màu nền toàn bảng" onAction="Ribbon_ClearCrosshair"/>
+          </menu>
+          <button id="btnExSumColor" label="Cộng Theo Màu Sắc" size="normal" imageMso="FunctionsRecentlyUsedtInsertGallery" onAction="Ribbon_SumColor"/>
+          <menu id="mnuExQuickFmt" label="Định Dạng Nhanh" size="normal" imageMso="NumberFormatGallery">
+            <button id="btnExFmtVND" label="Số nguyên có dấu phẩy (#,##0)" onAction="Ribbon_FmtVND"/>
+            <button id="btnExFmtDec" label="Số thập phân 2 chữ số (#,##0.00)" onAction="Ribbon_FmtDecimal"/>
+            <button id="btnExFmtDate" label="Ngày Việt Nam (dd/mm/yyyy)" onAction="Ribbon_FmtDateVN"/>
+            <button id="btnExFmtPct" label="Phần trăm (0.00%)" onAction="Ribbon_FmtPercent"/>
+          </menu>
+        </group>
+
+        <group id="grpExWorkbooks" label="WorkBooks &amp; Macro">
+          <menu id="mnuExSaveClose" label="Lưu và Đóng" size="large" imageMso="FileSave">
+            <button id="btnExSCAct" label="Lưu và đóng tệp hiện tại" onAction="Ribbon_SaveCloseActive"/>
+            <button id="btnExSCAll" label="Lưu và đóng TẤT CẢ tệp đang mở" onAction="Ribbon_SaveCloseAll"/>
+          </menu>
+          <menu id="mnuExAutoSave" label="Tự Động Lưu" size="large" imageMso="FileSaveAs">
+            <button id="btnExAS5" label="Bật tự động lưu mỗi 5 phút" onAction="Ribbon_AutoSave5"/>
+            <button id="btnExAS10" label="Bật tự động lưu mỗi 10 phút" onAction="Ribbon_AutoSave10"/>
+            <menuSeparator id="sepExAS1"/>
+            <button id="btnExASOff" label="Tắt tự động lưu" onAction="Ribbon_AutoSaveOff"/>
+          </menu>
+          <button id="btnExCleanStyles" label="Xóa Style Cứng Đầu" size="large" imageMso="ClearAll" onAction="Ribbon_CleanStyles"/>
+          <menu id="mnuExSheets" label="Ẩn Sheet" size="large" imageMso="SheetHide">
+            <button id="btnExHideSh" label="Ẩn trang tính hiện tại (Hidden)" onAction="Ribbon_HideSheet"/>
+            <button id="btnExVHideSh" label="Ẩn sâu trang tính (VeryHidden)" onAction="Ribbon_VeryHideSheet"/>
+            <menuSeparator id="sepExSh1"/>
+            <button id="btnExUnhideAll" label="Hiện TẤT CẢ các Sheet bị ẩn" onAction="Ribbon_UnhideSheets"/>
+          </menu>
+          <menu id="mnuExNames" label="Tiện Ích Names" size="large" imageMso="NameManager">
+            <button id="btnExCleanRef" label="Xóa toàn bộ Name lỗi (#REF! / #NAME?)" onAction="Ribbon_CleanBrokenNames"/>
+            <button id="btnExCleanHid" label="Xóa toàn bộ Name ẩn rác" onAction="Ribbon_CleanHiddenNames"/>
+          </menu>
+          <button id="btnExDeepCleanXlsm" label="Xử Lý (.XLSM → .XLSX)" size="large" imageMso="FileSaveAsExcelXlsx"
+                  screentip="Deep Scan Dọn Macro Excel (.XLSM → .XLSX)"
+                  supertip="Quét thư mục con, sao lưu BACKUP\*.xlsm.BAK và xóa sạch VBA, ActiveX, CustomUI chuyển sang .XLSX."
+                  onAction="Ribbon_DeepCleanXlsm"/>
+        </group>
+
+        <group id="grpExPrintTools" label="Tiện Ích In Dữ Liệu">
+          <button id="btnExPrintSel" label="In Vùng Chọn" size="normal" imageMso="PrintAreaMenu" onAction="Ribbon_PrintSel"/>
+          <button id="btnPrintPreview" label="Xem Trang In" size="normal" imageMso="PrintPreviewAndPrint" onAction="Ribbon_PrintPreview"/>
+          <button id="btnExPageSetup" label="Thiết Lập Trang In" size="normal" imageMso="PageSetupSheetDialog" onAction="Ribbon_PageSetupDlg"/>
+          <menu id="mnuExPrintSheet" label="In Trang Tính" size="large" imageMso="FilePrint">
+            <button id="btnExPrtAll" label="In toàn bộ trang tính" onAction="Ribbon_PrintAll"/>
+            <button id="btnExPrtOdd" label="Chỉ in các trang LẺ (1, 3, 5...)" onAction="Ribbon_PrintOdd"/>
+            <button id="btnExPrtEven" label="Chỉ in các trang CHẴN (2, 4, 6...)" onAction="Ribbon_PrintEven"/>
+            <menuSeparator id="sepExPrt1"/>
+            <button id="btnExPrtPdf" label="Xuất trang tính ra tệp PDF" onAction="Ribbon_ExportPdf"/>
+          </menu>
+        </group>
+
+        <group id="grpExInfo" label="Hệ Thống – Tác Giả">
+          <button id="btnExOfficeSetup" label="Thiết Lập Office" size="normal" imageMso="ControlToolboxOutlook" onAction="Ribbon_ExOfficeSetup"/>
+          <button id="btnExcelUpdate" label="Cập Nhật" size="normal" imageMso="Refresh"
+                  supertip="Kiểm tra phiên bản mới nhất của RinExcel Fix từ rinpt95.github.io/app/."
+                  onAction="Ribbon_CheckUpdate"/>
+          <button id="btnShowHelp" label="Hướng Dẫn" size="normal" imageMso="Help" onAction="Ribbon_ShowHelp"/>
+          <button id="btnExcelAbout" label="Thông Tin Tác Giả" size="normal" imageMso="Info" onAction="Ribbon_About"/>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

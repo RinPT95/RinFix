@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="Ribbon_OnLoad">
+  <ribbon>
+    <tabs>
+      <tab id="tabRinWordFix" label="RinWord Fix">
+        <group id="grpWordMain" label="Sửa Nhanh 1-Click">
+          <button id="btnWordFixAll" label="Fix Toàn Bộ Bảng" size="large" imageMso="TableProperties"
+                  screentip="Fix Toàn Bộ Bảng Trong Tài Liệu (1-Click)"
+                  supertip="Tắt bảng trôi, chảy đều dòng dài qua trang, vừa khít 100% khổ giấy, lặp tiêu đề, căn chữ thông minh, dọn gạch kép và kẻ đủ viền."
+                  onAction="Ribbon_FixAll"/>
+        </group>
+
+        <group id="grpWordFlow" label="Bảng Biểu &amp; Số Trang">
+          <button id="btnWordFlowPages" label="Fix Trống Trang" size="large" imageMso="TableRowsDistribute" onAction="Ribbon_FlowPages"/>
+          <button id="btnWordFitWidth" label="Fix Thiếu Cột" size="large" imageMso="TableAutoFitWindow" onAction="Ribbon_FitWidth"/>
+          <button id="btnWordRepeatHeader" label="Lặp Tiêu Đề" size="large" imageMso="TableRepeatHeaderRows" onAction="Ribbon_RepeatHeader"/>
+          <button id="btnWordPageNumbers" label="Đánh Số Trang" size="large" imageMso="PageNumberInsert" onAction="Ribbon_PageNumbers"/>
+          <button id="btnWordCenter" label="Căn Giữa Ô" size="normal" imageMso="AlignCenter" onAction="Ribbon_CenterCells"/>
+          <button id="btnWordJustify" label="Dàn Chữ Đều" size="normal" imageMso="AlignJustify" onAction="Ribbon_JustifyCells"/>
+          <button id="btnWordClean" label="Dọn Trống &amp; Gạch Kép" size="normal" imageMso="ClearFormatting" onAction="Ribbon_CleanSpacing"/>
+          <button id="btnWordBorders" label="Kẻ Đủ Viền" size="normal" imageMso="TableBordersAll" onAction="Ribbon_FullBorders"/>
+          <button id="btnWordDistCols" label="Chia Đều Cột" size="normal" imageMso="TableColumnsDistribute" onAction="Ribbon_DistributeCols"/>
+        </group>
+
+        <group id="grpWordTextVN" label="Tiện Ích Văn Bản Tiếng Việt">
+          <menu id="mnuWordUniCase" label="Uni Change Case" size="large" imageMso="ChangeCase">
+            <button id="btnWdCaseUpper" label="CHỮ IN HOA TOÀN BỘ" imageMso="FontSizeIncrease" onAction="Ribbon_UniCaseUpper"/>
+            <button id="btnWdCaseLower" label="chữ in thường toàn bộ" imageMso="FontSizeDecrease" onAction="Ribbon_UniCaseLower"/>
+            <button id="btnWdCaseSentence" label="Viết hoa chữ cái đầu câu" imageMso="TextAlignLeft" onAction="Ribbon_UniCaseSentence"/>
+            <button id="btnWdCaseTitle" label="Viết Hoa Chữ Cái Đầu Mỗi Từ" imageMso="ChangeCase" onAction="Ribbon_UniCaseTitle"/>
+          </menu>
+          <menu id="mnuWordFontConv" label="Chuyển Mã Font" size="large" imageMso="FontDialogPowerPoint">
+            <button id="btnWdTcvn3Uni" label="TCVN3 (.VnTime) → Unicode (Times New Roman)" onAction="Ribbon_ConvTcvn3Uni"/>
+            <button id="btnWdVniUni" label="VNI-Windows → Unicode (Times New Roman)" onAction="Ribbon_ConvVniUni"/>
+            <menuSeparator id="sepWdFont1"/>
+            <button id="btnWdUniTcvn3" label="Unicode → TCVN3 (.VnTime)" onAction="Ribbon_ConvUniTcvn3"/>
+            <button id="btnWdUniVni" label="Unicode → VNI-Windows (VNI-Times)" onAction="Ribbon_ConvUniVni"/>
+          </menu>
+          <button id="btnWordReadMoney" label="Đọc Số VND" size="large" imageMso="AccountingFormat"
+                  screentip="Đọc Số Tiền Thành Chữ VND"
+                  supertip="Đọc số tiền Tiếng Việt chuẩn kế toán tới hàng nghìn tỷ và chèn ngay vào tài liệu."
+                  onAction="Ribbon_WordReadMoney"/>
+          <menu id="mnuWordDate" label="Chèn Ngày Tháng" size="large" imageMso="DateAndTimeInsert">
+            <button id="btnWdDateDN" label="Đồng Nai, ngày ... tháng ... năm ... (Chuẩn NĐ30)" onAction="Ribbon_DateDongNai"/>
+            <button id="btnWdDateVN" label="ngày ... tháng ... năm ..." onAction="Ribbon_DateVN"/>
+            <button id="btnWdDateShort" label="dd/mm/yyyy" onAction="Ribbon_DateShort"/>
+          </menu>
+        </group>
+
+        <group id="grpWordSystem" label="Hệ Thống &amp; Dọn Macro">
+          <menu id="mnuWordSysSetup" label="Thiết Lập Hệ Thống" size="large" imageMso="ControlToolboxOutlook">
+            <button id="btnWdFmtND30" label="Chuẩn Hóa Tài Liệu Này (A4, Times 14, 1.15, Lề 3-2-2-2, Tắt Gạch Đỏ)" onAction="Ribbon_SysDocND30"/>
+            <button id="btnWdSetupOffice" label="Tự Động Thiết Lập Toàn Bộ Office (Word / Excel / PowerPoint)" onAction="Ribbon_SysOfficeAll"/>
+          </menu>
+          <button id="btnWordDeepCleanDocm" label="Xử Lý (.DOCM → .DOCX)" size="large" imageMso="FileSaveAsWordDocx"
+                  screentip="Deep Scan Dọn Macro Word (.DOCM → .DOCX)"
+                  supertip="Quét thư mục con, sao lưu BACKUP\*.docm.BAK và xóa sạch VBA, ActiveX, CustomUI chuyển sang .DOCX."
+                  onAction="Ribbon_DeepCleanDocm"/>
+        </group>
+
+        <group id="grpWordInfo" label="Kiểm Tra &amp; Tác Giả">
+          <button id="btnWordPreview" label="Xem Trước In" size="normal" imageMso="PrintPreviewAndPrint" onAction="Ribbon_PrintPreview"/>
+          <button id="btnWordUpdate" label="Cập Nhật" size="normal" imageMso="Refresh"
+                  supertip="Kiểm tra phiên bản mới nhất của RinWord Fix từ rinpt95.github.io/app/."
+                  onAction="Ribbon_CheckUpdate"/>
+          <button id="btnWordAbout" label="Tác Giả" size="normal" imageMso="Info" onAction="Ribbon_About"/>
+          <button id="btnWordHelp" label="Hướng Dẫn" size="normal" imageMso="Help" onAction="Ribbon_ShowHelp"/>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
